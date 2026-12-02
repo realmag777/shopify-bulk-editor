@@ -1,0 +1,41 @@
+# Donor sources live OUTSIDE the project now, in D:\projects\_claude\sbe-reference\
+# (D-035): Shopify CLI walks the project for **/package.json and installs
+# dependencies in everything it finds. These patterns stay as a backstop in case
+# anyone drops a copy back in - they must never be committed, and more
+# importantly they must never be here at all.
+reference/
+sbe-reference/
+
+# Dependencies
+node_modules/
+
+# Secrets: only .env.example is tracked
+.env
+.env.*
+!.env.example
+
+# Shopify CLI local state
+.shopify/
+
+# Database dumps and backups
+dumps/
+*.sql.gz
+*.sql.zip
+
+# Logs and runtime junk
+*.log
+npm-debug.log*
+logs/
+tmp/
+
+# Screenshots and logs of the UI check (D-100). The browser profile of
+# scripts/ui-check/admin.js holds a Shopify session and lives outside the
+# repository altogether; the pattern below is only a backstop.
+scripts/ui-check/shots/
+scripts/ui-check/profile/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

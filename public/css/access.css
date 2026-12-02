@@ -1,0 +1,271 @@
+/* The page of Access (stage 6, step 4; public/app/access.js): who may use which
+   tool. Without the UI library's base.css, as the history (I-077); the
+   buttons are operations.css's, loaded on every page. */
+
+.sbe-page-access .sbe-main {
+    max-width: none;
+    padding: 16px 12px 32px;
+}
+
+/* What is in force: the rights from Shopify until the owner saves (Q-057). */
+.sbe-access-mode {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 1px solid #b8d4ea;
+    border-radius: 4px;
+    background: #f3f8fc;
+    color: #1f4e79;
+    max-width: 920px;
+}
+
+.sbe-access-mode.sbe-access-mode-shopify {
+    border-color: #e0c27a;
+    background: #fdf8ec;
+    color: #6b4e00;
+}
+
+/* What Shopify tells about a person's products - general access, not the
+   role (D-119). */
+.sbe-access-shopify-note {
+    margin: 0 0 12px;
+    max-width: 920px;
+    color: #5b6b7b;
+    font-size: 0.9em;
+}
+
+.sbe-access-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+
+.sbe-access-search-input {
+    width: 320px;
+    max-width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #b8c7d6;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.sbe-access-search-hint {
+    color: #5b6b7b;
+    font-size: 0.9em;
+}
+
+/* The table scrolls sideways itself when the frame is narrow; the page scrolls
+   down. */
+.sbe-access-scroll {
+    overflow-x: auto;
+}
+
+.sbe-access-table,
+.sbe-access-changes-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sbe-access-table th,
+.sbe-access-table td,
+.sbe-access-changes-table th,
+.sbe-access-changes-table td {
+    border-bottom: 1px solid #e3edf4;
+    padding: 6px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.sbe-access-table th,
+.sbe-access-changes-table th {
+    white-space: nowrap;
+    background: #f3f6fd;
+    font-weight: 600;
+}
+
+/* The tools' names may take two lines (stage 8, step 2; R-156 b): with the
+   seventh tool the table fits a frame of 1090 px - the admin at 1333. */
+.sbe-access-table th:nth-child(n+3) {
+    white-space: normal;
+}
+
+.sbe-access-table tr:hover td {
+    background: #f6f9fc;
+}
+
+/* 180, not 200 (R-156 b): with the tools' names on two lines this is what
+   keeps the seventh tool in a frame of 1090. */
+.sbe-access-person {
+    min-width: 180px;
+}
+
+/* The person stays in view while the tools scroll sideways - more tools than
+   the frame holds, a phone. */
+.sbe-access-table th:first-child,
+.sbe-access-table td.sbe-access-person {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+}
+
+.sbe-access-table th:first-child {
+    background: #f3f6fd;
+}
+
+.sbe-access-name {
+    display: block;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.sbe-access-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3px;
+}
+
+.sbe-access-badge {
+    padding: 0 6px;
+    border: 1px solid #2f71b1;
+    border-radius: 9px;
+    color: #2f71b1;
+    font-size: 0.85em;
+}
+
+.sbe-access-unverified,
+.sbe-access-note {
+    display: block;
+    margin-top: 3px;
+    color: #5b6b7b;
+    font-size: 0.9em;
+}
+
+/* When last here, what Shopify lets them do with products: under the name. */
+.sbe-access-facts {
+    display: block;
+    margin-top: 3px;
+    color: #5b6b7b;
+    font-size: 0.9em;
+}
+
+.sbe-access-seen {
+    white-space: nowrap;
+}
+
+/* What Shopify lets the person change (D-121): a line of its own. */
+.sbe-access-shopify {
+    display: block;
+    margin-top: 3px;
+    color: #5b6b7b;
+    font-size: 0.9em;
+}
+
+.sbe-access-all-cell {
+    text-align: center;
+}
+
+.sbe-access-all {
+    width: 18px;
+    height: 18px;
+}
+
+.sbe-access-tool {
+    min-width: 120px;
+}
+
+.sbe-access-level {
+    padding: 3px 4px;
+    font: inherit;
+}
+
+.sbe-access-level-all {
+    color: #1f4e79;
+}
+
+/* Shopify's permissions stop the person short of the settings. */
+.sbe-access-capped {
+    display: block;
+    margin-top: 3px;
+    color: #b3261e;
+    font-size: 0.85em;
+}
+
+.sbe-access-empty {
+    color: #5b6b7b;
+    margin: 8px 0 0;
+}
+
+.sbe-access-empty[hidden] {
+    display: none;
+}
+
+.sbe-access-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 24px;
+}
+
+.sbe-access-save[hidden] {
+    display: none;
+}
+
+.sbe-access-save-status {
+    color: #1f4e79;
+}
+
+.sbe-access-changes-title {
+    font-size: 1.1em;
+    margin: 8px 0;
+}
+
+.sbe-access-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+/* The lab (stage 7, step 5): the shop's switches of the lab's tools. */
+.sbe-access-lab {
+    margin: 16px 0;
+}
+
+.sbe-access-lab-title {
+    font-size: 1.1em;
+    margin: 8px 0;
+}
+
+.sbe-access-lab-note,
+.sbe-access-lab-empty,
+.sbe-access-lab-desc {
+    color: #6d7175;
+}
+
+.sbe-access-lab-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sbe-access-lab-tool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e1e3e5;
+}
+
+.sbe-access-lab-tool label {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-weight: 500;
+}
+
+.sbe-access-lab-status {
+    color: #d72c0d;
+}

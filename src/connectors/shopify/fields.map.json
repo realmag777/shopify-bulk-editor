@@ -1,0 +1,138 @@
+{
+  "api_version": "2026-07",
+  "_comment": [
+    "Where each core field lives in Shopify. The core knows nothing about this",
+    "file: a second platform would be a second connector with its own copy",
+    "(HOOKS_AND_EXTENSIONS, section 4).",
+    "",
+    "read_fragment is a GraphQL selection valid on the node named in",
+    "graphql_path. The bulk query and the single-product query are ASSEMBLED",
+    "from these fragments, so a field cannot end up described here and missing",
+    "from the query - a test checks exactly that.",
+    "",
+    "webhook.key is the field's name in the REST-shaped body of a products/*",
+    "webhook, which is not always spelled or cased like the GraphQL field",
+    "(status arrives as \"active\", GraphQL returns ACTIVE).",
+    "",
+    "The write blocks are stage 3, their mutations checked against the pinned",
+    "version (S-52, S-54). to_journal, where present, is the form the change",
+    "journal keeps a value in - money as a decimal string, not the mirror's",
+    "number (I-087, I-089)."
+  ],
+  "fields": {
+    "title": {
+      "graphql_path": "Product.title",
+      "read_fragment": "title",
+      "webhook": {"key": "title", "to_core": "identity"},
+      "write": {"mutation": "productUpdate", "input_key": "title", "group_by": "product"},
+      "to_core": "identity",
+      "to_remote": "identity"
+    },
+    "status": {
+      "graphql_path": "Product.status",
+      "read_fragment": "status",
+      "webhook": {"key": "status", "to_core": "upper"},
+      "write": {"mutation": "productUpdate", "input_key": "status", "group_by": "product"},
+      "to_core": "upper",
+      "to_remote": "upper"
+    },
+    "vendor": {
+      "graphql_path": "Product.vendor",
+      "read_fragment": "vendor",
+      "webhook": {"key": "vendor", "to_core": "identity"},
+      "write": {"mutation": "productUpdate", "input_key": "vendor", "group_by": "product"},
+      "to_core": "identity",
+      "to_remote": "identity"
+    },
+    "product_type": {
+      "graphql_path": "Product.productType",
+      "read_fragment": "productType",
+      "webhook": {"key": "product_type", "to_core": "identity"},
+      "write": {"mutation": "productUpdate", "input_key": "productType", "group_by": "product"},
+      "to_core": "identity",
+      "to_remote": "empty_for_null"
+    },
+    "tags": {
+      "graphql_path": "Product.tags",
+      "read_fragment": "tags",
+      "webhook": {"key": "tags", "to_core": "tags_to_string"},
+      "write": {"mutation": "productUpdate", "input_key": "tags", "group_by": "product"},
+      "to_core": "tags_to_string",
+      "to_remote": "string_to_tags"
+    },
+    "sku": {
+      "graphql_path": "ProductVariant.sku",
+      "read_fragment": "sku",
+      "webhook": {"key": "sku", "to_core": "identity"},
+      "write": {
+        "mutation": "productVariantsBulkUpdate",
+        "input_key": "inventoryItem.sku",
+        "group_by": "product"
+      },
+      "to_core": "identity",
+      "to_remote": "empty_for_null"
+    },
+    "barcode": {
+      "graphql_path": "ProductVariant.barcode",
+      "read_fragment": "barcode",
+      "webhook": {"key": "barcode", "to_core": "identity"},
+      "write": {
+        "mutation": "productVariantsBulkUpdate",
+        "input_key": "barcode",
+        "group_by": "product"
+      },
+      "to_core": "identity",
+      "to_remote": "empty_for_null"
+    },
+    "price": {
+      "graphql_path": "ProductVariant.price",
+      "read_fragment": "price",
+      "webhook": {"key": "price", "to_core": "money_to_number"},
+      "write": {
+        "mutation": "productVariantsBulkUpdate",
+        "input_key": "price",
+        "group_by": "product"
+      },
+      "to_core": "money_to_number",
+      "to_journal": "money_to_decimal",
+      "to_remote": "number_to_money"
+    },
+    "compare_at_price": {
+      "graphql_path": "ProductVariant.compareAtPrice",
+      "read_fragment": "compareAtPrice",
+      "webhook": {"key": "compare_at_price", "to_core": "money_to_number"},
+      "write": {
+        "mutation": "productVariantsBulkUpdate",
+        "input_key": "compareAtPrice",
+        "group_by": "product"
+      },
+      "to_core": "money_to_number",
+      "to_journal": "money_to_decimal",
+      "to_remote": "number_to_money"
+    }
+  },
+  "mirror_extras": {
+    "_comment": [
+      "Mirror columns that are not registry fields: structural identity, the",
+      "preview image, variant ordering and the ids later stages need. They are",
+      "part of every read, but nothing edits them and nothing describes them to",
+      "a user, so they are not fields."
+    ],
+    "product": {
+      "gid": "id",
+      "handle": "handle",
+      "updated_at_remote": "updatedAt",
+      "variants_count": "variantsCount { count }",
+      "image_url": "featuredMedia { preview { image { url } } }",
+      "has_description": "description(truncateAt: 1)"
+    },
+    "variant": {
+      "gid": "id",
+      "title": "title",
+      "position": "position",
+      "selected_options": "selectedOptions { name value }",
+      "inventory_item_id": "inventoryItem { id }",
+      "updated_at_remote": "updatedAt"
+    }
+  }
+}

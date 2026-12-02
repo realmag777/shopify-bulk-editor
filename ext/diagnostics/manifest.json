@@ -1,0 +1,8 @@
+{
+  "slug": "diagnostics",
+  "name": "Diagnostics",
+  "version": "0.1.0",
+  "core": false,
+  "dev_only": true,
+  "requires_core": ">=0.1.0"
+}

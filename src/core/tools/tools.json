@@ -1,0 +1,195 @@
+{
+  "tools": [
+    {
+      "id": "catalog.view",
+      "title": "View the catalog",
+      "description": "Shows the products table: the shop's products and variants as the mirror holds them, the search, the filters (status, vendor, type, a tag present or not, price from-to, compare-at price set or empty, a variant without SKU), the sorting, the pages, and the person's own layout of the columns and filters. A filter on variants finds a product when one of its variants matches, and the row says how many of its variants do. It changes nothing. What edits there are in the cells - waiting, written, a conflict - is the read level of catalog.edit.inline, not of this tool.",
+      "stage": "tier",
+      "levels": ["read"],
+      "cost": {"points": 0, "unit": "request"},
+      "writes": "none",
+      "preview": "none",
+      "reversible": false,
+      "mcp": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "search": {"type": "string", "description": "The table's search."},
+          "filters": {"type": "object", "description": "{status: [ACTIVE, UNLISTED, DRAFT, ARCHIVED], vendor, product_type ('' - none), tag: {value, has}, price_min, price_max (decimals), compare_at: 'set' | 'empty', sku_empty: true}; any of them, an unknown key refused."},
+          "page": {"type": "integer"},
+          "perPage": {"type": "integer"},
+          "sort": {"type": "string", "description": "A sortable field of the field registry, with its direction."}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "rows": {"type": "array"},
+          "total": {"type": "integer"}
+        }
+      }
+    },
+    {
+      "id": "catalog.edit.inline",
+      "title": "Edit a cell",
+      "description": "Changes one field of one product or variant from the products table. The value is checked against the field registry and the change.value filters, recorded in the change journal and written by the write queue, which first compares it with what Shopify holds: a value changed in Shopify meanwhile is a conflict and is not overwritten. Reading the journal - the status of edits - is the read level.",
+      "stage": "tier",
+      "levels": ["read", "read+write"],
+      "cost": {"points": 1, "unit": "product"},
+      "writes": "catalog",
+      "preview": "cell",
+      "reversible": "journal",
+      "mcp": false,
+      "input": {
+        "type": "object",
+        "required": ["entity", "entityId", "field", "oldValue", "newValue"],
+        "properties": {
+          "entity": {"type": "string", "enum": ["product", "variant"]},
+          "entityId": {"type": "integer"},
+          "field": {"type": "string", "description": "A key of an editable field of the field registry."},
+          "oldValue": {"description": "The value the person saw."},
+          "newValue": {"description": "The value to write."}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "change": {"type": "object"},
+          "replaced": {"type": ["integer", "null"]},
+          "queued": {"type": "boolean"}
+        }
+      }
+    },
+    {
+      "id": "catalog.bulk.edit",
+      "title": "Bulk edit",
+      "description": "Changes one field of many products at once: the rows checked in the products table, or everything its search and filters find. The action comes from the field registry (bulk_ops): set, prepend, append or replace text in a title; set or replace text in a vendor; set, clear or replace text in a type, a SKU or a barcode; set a status; add, remove or replace tags; set a price or a compare-at price, raise or lower it by a percent or an amount, round it, clear a compare-at price or set it from the price raised by a percent. The preview freezes the selection and shows what each product would become, what would not change and why, and how long it would take at the shop's request budget; the operation writes exactly the frozen rows once the person confirms the number of products. A filter on variants narrows the rows of a variant's field (price, compare-at price, SKU, barcode) to the variants it lets through, for checked rows too. It goes through the change journal and the write queue like a cell edit: each value is compared with what Shopify holds before it is written, and a value changed in Shopify meanwhile is a discrepancy, not overwritten. The preview is the read level; confirming it is read+write.",
+      "stage": "tier",
+      "levels": ["read", "read+write"],
+      "cost": {"points": 1, "unit": "product"},
+      "writes": "catalog",
+      "preview": "diff",
+      "reversible": "journal",
+      "mcp": false,
+      "input": {
+        "type": "object",
+        "required": ["selection", "field", "action"],
+        "properties": {
+          "selection": {"type": "object", "description": "{kind: 'ids', ids: [product ids], filters?} or {kind: 'search', search: the table's search, filters?} - filters as catalog.view takes them; no limit - the whole catalogue goes in portions (Q-048)."},
+          "field": {"type": "string", "description": "A key of an editable field of the field registry."},
+          "action": {"type": "string", "description": "One of the field's bulk_ops."},
+          "params": {"type": "object", "description": "The action's parameters: value, text, find and with for a text; value for a status; tags for tags; amount, percent and round for a price or a compare-at price (percent for set from the price)."}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "totals": {"type": "object"},
+          "estimate": {"type": "object"}
+        }
+      }
+    },
+    {
+      "id": "catalog.bulk.rollback",
+      "title": "Roll back an operation",
+      "description": "Returns every value a mass operation wrote to what it was before the operation - always, whatever was changed since: in the Shopify admin, by another app or by another operation (D-127). Only what the operation itself wrote goes back - of a stopped operation, the rows it wrote before the stop. The preview reads the mirror and says what will return and what is already as it was. The rollback is an operation itself: the confirmation by the number of products that return, the queue and its rule of overlap, the bar, the stop, the details and the history; its values go in by the rule of the journal, an edit of the cell made after them replaces them. Each value is written over whatever Shopify holds, with no conflict; what was written over is kept as the row's old value. Confirming the rollback of an operation that holds the queue with its discrepancies releases the queue. A rollback is free, may be run again, and is not rolled back in turn: to have the values again, the operation is run again. The preview is the read level; confirming it is read+write.",
+      "stage": "tier",
+      "levels": ["read", "read+write"],
+      "cost": {"points": 0, "unit": "product"},
+      "writes": "catalog",
+      "preview": "diff",
+      "reversible": false,
+      "mcp": false,
+      "input": {
+        "type": "object",
+        "required": ["operationId"],
+        "properties": {
+          "operationId": {"type": "integer", "description": "A mass operation over - finished, with errors or stopped - that wrote something, and not a rollback itself."}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "totals": {"type": "object"},
+          "estimate": {"type": "object"}
+        }
+      }
+    },
+    {
+      "id": "access.manage",
+      "title": "Manage access",
+      "description": "Who in the shop may use which tool. The read level shows the people who have opened the app, with what each may do now and why not more - the person's own permissions in Shopify cap it - when each was last here, and the journal of changes. The read+write level changes a person's level of each tool - none, read, read and write - and the main checkbox that allows everything. Until the store owner saves the settings the first time, rights come from each person's permissions in Shopify; the owner's first save keeps everyone's current rights as the settings, and from then on a new person has none until given. Nobody changes the owner's rights, nobody but the owner changes their own, and nobody gives more than they have themselves.",
+      "stage": "tier",
+      "levels": ["read", "read+write"],
+      "cost": {"points": 0, "unit": "change"},
+      "writes": "none",
+      "preview": "none",
+      "reversible": false,
+      "mcp": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "people": {"type": "array", "description": "[{userId, allowAll, tools: {toolId: 'none' | 'read' | 'read+write'}}] - the settings to save."}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "configured": {"type": ["object", "null"]},
+          "people": {"type": "array"}
+        }
+      }
+    },
+    {
+      "id": "inbox.events",
+      "title": "Inbox",
+      "description": "What the tools and the platform tell the shop's staff: an operation's discrepancies, the catalogue's checks, the lab's notices. The read level shows the events of the platform and of the tools the person may read, newest first: open, snoozed, closed. The read+write level reacts to an event - dismisses it, or snoozes it for a day or a week - where the event offers it. A snoozed event comes back when its time is up; one its producer no longer finds closes by itself. It changes nothing in the catalogue.",
+      "stage": "tier",
+      "levels": ["read", "read+write"],
+      "cost": {"points": 0, "unit": "request"},
+      "writes": "none",
+      "preview": "none",
+      "reversible": false,
+      "mcp": false,
+      "input": {
+        "type": "object",
+        "properties": {
+          "view": {"type": "string", "description": "open, snoozed or closed."},
+          "page": {"type": "integer"},
+          "reaction": {"type": "string", "description": "dismiss or snooze - one the event offers."},
+          "days": {"type": "integer", "description": "How long to snooze: 1 or 7."}
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "rows": {"type": "array"},
+          "total": {"type": "integer"}
+        }
+      }
+    },
+    {
+      "id": "catalog.checks",
+      "title": "Catalog checks",
+      "description": "Looks over the catalogue's copy in Mintwort about once an hour and tells the inbox what it finds: products with no image, products with a variant priced at 0, products with an empty description. Archived products are not counted. Each finding names how many and the first five products. The read level sees these findings in the inbox. It asks Shopify nothing and changes nothing in the catalogue.",
+      "stage": "tier",
+      "levels": ["read"],
+      "cost": {"points": 0, "unit": "request"},
+      "writes": "none",
+      "preview": "none",
+      "reversible": false,
+      "mcp": false,
+      "input": {
+        "type": "object",
+        "properties": {}
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "count": {"type": "integer"},
+          "products": {"type": "array"}
+        }
+      }
+    }
+  ]
+}

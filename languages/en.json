@@ -1,0 +1,737 @@
+{
+  "app": {
+    "name": "Mintwort",
+    "tagline": "Bulk catalogue editing for Shopify",
+    "update": {
+      "text": "Mintwort has been updated. Reload the page to use the new version.",
+      "reload": "Reload"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "settings": "Settings",
+    "operations": "Operations",
+    "inbox": "Inbox",
+    "access": "Access"
+  },
+  "lab": {
+    "leaves_on": "Leaves the lab on {0}.",
+    "leaves_on_plans": "Leaves the lab on {0}. After that it is part of these plans: {1}.",
+    "retires_on": "Retires on {0}."
+  },
+  "access": {
+    "title": "Access",
+    "unshared": "Only you can use: {0}. People get it here only when you give it to them in the table below.",
+    "lab": {
+      "title": "Lab",
+      "note": "Lab tools are experimental. Each one is off until it is switched on here, and the switch applies to everyone in the store.",
+      "empty": "No lab tools yet.",
+      "failed": "Could not switch it. Try again."
+    },
+    "mode": {
+      "shopify": "Until you save, each person may do here what their role in Shopify lets them: edit titles, edit prices, or only view. Below are the people who have opened Mintwort, with what each may do now. Saving keeps these rights as your settings; from then on you decide here who may edit, within what Shopify lets them, and a person who opens Mintwort for the first time gets no access until you give it.",
+      "shopify_not_owner": "Until the store owner saves these settings, each person may do here what their role in Shopify lets them.",
+      "owner": "These settings are in force since {0}, saved by {1}. A person who opens Mintwort for the first time has no access until someone gives it to them."
+    },
+    "search": "Search by name, email or ID",
+    "search_hint": "Type 3 characters or more to search.",
+    "column": {
+      "person": "Person",
+      "last_seen": "Last here",
+      "shopify": "Products in Shopify",
+      "all": "Everything"
+    },
+    "badge": {
+      "owner": "Owner",
+      "collaborator": "Collaborator",
+      "you": "You",
+      "unverified": "Email not verified in Shopify"
+    },
+    "shopify": {
+      "read+write": "Has access",
+      "read": "View only",
+      "none": "No access"
+    },
+    "shopify_edits": "Shopify lets them edit titles: {0}; prices: {1}; SKUs and barcodes: {2}",
+    "shopify_answer": {
+      "yes": "yes",
+      "no": "no",
+      "unknown": "not checked yet"
+    },
+    "shopify_note": "Mintwort asks Shopify, with each person's own sign-in, whether their role lets them edit titles, prices, SKUs and barcodes. Your settings here can narrow that, never widen it.",
+    "level": {
+      "none": "None",
+      "read": "Read",
+      "read+write": "Read and write"
+    },
+    "owner_row": "The store owner may do everything, always.",
+    "own_row": "Your own rights are changed by the store owner.",
+    "capped": "Limited by Shopify to: {0}",
+    "save": "Save",
+    "save_first": "Save and put these settings in force",
+    "saved": "Saved.",
+    "nothing_found": "No one matches the search.",
+    "nobody": "No one has opened Mintwort yet.",
+    "error": {
+      "owner_first": "Only the store owner can put the settings in force the first time.",
+      "owner_rights": "The store owner's rights cannot be changed.",
+      "own_rights": "Your own rights are changed by the store owner.",
+      "above_own_level": "You can't give more than you may use yourself.",
+      "invalid_person": "This person is not in the list any more. Reload the page.",
+      "invalid_level": "This level is not offered by the tool. Reload the page.",
+      "save_failed": "Could not save. Try again."
+    },
+    "changes": {
+      "title": "Changes",
+      "when": "When",
+      "who": "Who",
+      "whom": "For whom",
+      "what": "What",
+      "change": "Change",
+      "all": "Everything",
+      "configured": "Put the settings in force",
+      "on": "On",
+      "off": "Off",
+      "empty": "No changes yet.",
+      "load_failed": "Could not load the changes. Reload the page."
+    }
+  },
+  "home": {
+    "welcome": "Welcome to Mintwort",
+    "intro": "Mintwort edits your Shopify catalogue in bulk: titles, prices, compare-at prices, statuses, vendors, types, tags, SKUs and barcodes. Every bulk change is previewed before anything is written, followed while it runs, and can be rolled back.",
+    "first_steps": "First steps",
+    "step_find": "Find the products",
+    "step_find_text": "Search by title or SKU, or narrow the list with the filters: status, vendor, type, tag, price.",
+    "step_find_link": "Open Products",
+    "step_change": "Change them",
+    "step_change_text": "Edit a title, price, status, vendor or type right in its cell. For many products at once, check them or use “Bulk edit all found”: you see a preview of every change, and nothing is written until you confirm.",
+    "step_follow": "Follow and undo",
+    "step_follow_text": "A running operation shows in the bar at the top of every page; finished ones are in Operations. “Roll back” puts back the values an operation wrote.",
+    "step_follow_link": "Open Operations",
+    "points_note": "Writing to Shopify uses your store's points. The card below shows the balance and the plan.",
+    "title": "Installation status",
+    "shop": "Shop",
+    "shop_id": "Shop id",
+    "status": "Status",
+    "database": "Database",
+    "auth_state": "Access",
+    "installed_at": "Installed",
+    "ready": "The app is installed and ready.",
+    "needs_reauth": "Access to this shop has expired and could not be renewed automatically. Reload this page; if the message stays, reinstall the app from the Shopify admin."
+  },
+  "products": {
+    "title": "Products",
+    "search": "Search by title or SKU",
+    "per_page": "Rows per page",
+    "per_page_save_failed": "Could not save the number of rows per page.",
+    "variants": "{0} variants",
+    "load_failed": "Could not load the products. Reload the page to try again.",
+    "save_failed": "Could not save the column order.",
+    "columns": {
+      "preview": "Image",
+      "updated_at": "Updated"
+    },
+    "status": {
+      "active": "Active",
+      "draft": "Draft",
+      "archived": "Archived",
+      "unlisted": "Unlisted"
+    },
+    "variant_columns": {
+      "title": "Variant",
+      "sku": "SKU",
+      "price": "Price",
+      "compare_at_price": "Compare at price"
+    },
+    "variant_option": "{0}: {1}",
+    "locked_no_right": "You can view this, but editing it needs the store owner's permission.",
+    "select_row": "Check this product for a bulk edit",
+    "select_page": "Check every product on this page",
+    "selected": "Selected: {0}",
+    "clear_selection": "Clear selection",
+    "variants_matching": "{0} of {1} variants",
+    "empty": "No products yet. Mintwort copies your catalogue from Shopify after installation; for a large store this takes a while - reload the page later. If your store has no products in Shopify, add them there first.",
+    "empty_found": "Nothing matches. Change the search or the filters; “Clear filters” takes all the filters off.",
+    "filters": {
+      "status": "Status",
+      "any": "Any",
+      "vendor": "Vendor",
+      "product_type": "Type",
+      "tag": "Tag",
+      "tag_has": "has",
+      "tag_has_not": "has not",
+      "price_min": "Price from",
+      "price_max": "Price to",
+      "compare_at": "Compare-at price",
+      "compare_at_set": "Set",
+      "compare_at_empty": "Empty",
+      "sku_empty": "No SKU",
+      "apply": "Apply filters",
+      "clear": "Clear filters",
+      "summary": "Filters: {0}",
+      "said": {
+        "status": "status {0}",
+        "vendor": "vendor {0}",
+        "product_type": "type {0}",
+        "tag_has": "tag {0}",
+        "tag_has_not": "without tag {0}",
+        "price_min": "price from {0}",
+        "price_max": "price up to {0}",
+        "compare_at_set": "with a compare-at price",
+        "compare_at_empty": "without a compare-at price",
+        "sku_empty": "a variant without SKU"
+      },
+      "price_format": "The price in the filter could not be read. Type it like {0}.",
+      "tag_comma": "One tag in the filter, without commas.",
+      "save_failed": "Could not save the filters."
+    }
+  },
+  "changes": {
+    "state": {
+      "pending": "Waiting to be sent to Shopify",
+      "sending": "Being sent to Shopify",
+      "applied": "Saved in Shopify",
+      "failed": "Shopify did not take this edit",
+      "conflict": "Changed in Shopify since you saw it",
+      "replaced": "Replaced by a newer edit"
+    },
+    "next": {
+      "pending": "Waiting: {0}",
+      "sending": "Sending: {0}"
+    },
+    "conflict_text": "Shopify has {0}. Your edit: {1}.",
+    "keep_value": "Keep {0}",
+    "use_value": "Use {0}",
+    "retry": "Try again",
+    "dismiss": "Dismiss",
+    "queued_later": "Saved. It will be sent to Shopify within a minute or two.",
+    "reasons": {
+      "type": "This is not a value the field takes. A price is a number, such as 12.50.",
+      "required": "This field cannot be empty.",
+      "max_length": "Too long: up to 255 characters.",
+      "control_characters": "One line only: no line breaks or tabs.",
+      "decimals": "Too many digits after the point for the shop's currency.",
+      "min": "The value cannot be below zero.",
+      "max": "The number is too large.",
+      "one_of": "Choose one of the field's values."
+    },
+    "errors": {
+      "save_failed": "Could not save the edit. Try again.",
+      "not_found": "This product is no longer in the catalogue. Reload the page.",
+      "refused": "An extension refused this value.",
+      "not_resolvable": "This edit has already been dealt with.",
+      "superseded": "There is a newer edit of this field, so this one can no longer be applied.",
+      "resolve_failed": "Could not do that. Try again.",
+      "poll_failed": "Lost touch with the server: the edit statuses may be out of date. Reload the page.",
+      "price_format": "The price could not be read. Type it like {0} or {1}.",
+      "not_enough_points": "Not enough points: this edit needs {0}, the store has {1}. More points: see Home."
+    }
+  },
+  "common": {
+    "loading": "Loading",
+    "no_data": "No data",
+    "close": "Close",
+    "saved": "Saved",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "errors": {
+    "not_found": "Page not found",
+    "session_expired": "Your session expired. Reload the page.",
+    "shop_not_ready": "This shop is still being set up. Reload the page in a moment.",
+    "forbidden": "You don't have access to this tool. Ask the store owner.",
+    "not_registered": "Mintwort could not confirm your Shopify account yet. Reload the page; if this repeats, ask the store owner.",
+    "shopify_refused": "Shopify did not confirm your access to this app. Reload the page; if this repeats, ask the store owner.",
+    "shopify_scope": "Your Shopify permissions don't allow this. Ask the store owner to change them in Shopify.",
+    "shopify_products": "Your Shopify permissions don't allow editing products. Ask the store owner to change them in Shopify.",
+    "shopify_prices": "Your Shopify permissions don't allow editing prices. Ask the store owner to change them in Shopify.",
+    "shopify_inventory": "Your Shopify permissions don't allow editing SKUs and barcodes. Ask the store owner to change them in Shopify.",
+    "shopify_unprobed": "Only the store owner can edit this field through Mintwort for now.",
+    "not_in_plan": "This tool isn't included in your store's plan. You can change the plan on Home.",
+    "not_in_plan_on": "This tool isn't included in your store's plan. It's available on: {0}.",
+    "lab_off": "This lab tool is switched off for your store. It can be switched on under Access.",
+    "no_plan": "Mintwort could not read your store's plan. Reload the page; if this repeats, contact support."
+  },
+  "people": {
+    "user": "User #{0}",
+    "test": "Test subject: {0}"
+  },
+  "bulk": {
+    "open": "Bulk edit",
+    "open_all": "Bulk edit all found ({0})",
+    "hint": "Change many products at once. You see a preview of every change before anything is written.",
+    "title": "Bulk edit",
+    "scope": "Products",
+    "scope_checked": "The checked rows ({0})",
+    "scope_found_all": "Every product ({0})",
+    "scope_found_search": "Everything the search finds ({0}): {1}",
+    "scope_found_filtered": "Everything the filters find ({0})",
+    "scope_filters": "Filters: {0}. Prices, compare-at prices, SKUs and barcodes change only on the variants these filters let through.",
+    "field_label": "Field",
+    "action_label": "Action",
+    "field": {
+      "title": "Title",
+      "price": "Price",
+      "status": "Status",
+      "vendor": "Vendor",
+      "product_type": "Type",
+      "tags": "Tags",
+      "sku": "SKU",
+      "barcode": "Barcode",
+      "compare_at_price": "Compare-at price"
+    },
+    "action": {
+      "set": "Set to",
+      "prepend": "Add at the start",
+      "append": "Add at the end",
+      "replace": "Replace text",
+      "increase_percent": "Raise by a percent",
+      "decrease_percent": "Lower by a percent",
+      "increase_fixed": "Raise by an amount",
+      "decrease_fixed": "Lower by an amount",
+      "round": "Round",
+      "from_price": "Set from the price, raised by a percent",
+      "clear": "Clear"
+    },
+    "action_tags": {
+      "add": "Add tags",
+      "remove": "Remove tags",
+      "set": "Replace all tags with"
+    },
+    "param": {
+      "value": "New title",
+      "value_status": "New status",
+      "value_vendor": "New vendor",
+      "value_product_type": "New type",
+      "value_sku": "New SKU",
+      "value_barcode": "New barcode",
+      "tags": "Tags, separated by commas",
+      "text": "Text",
+      "find": "Find",
+      "with": "Replace with",
+      "percent": "Percent",
+      "amount": "Amount",
+      "rule": "Rule",
+      "rounding": "Round by a rule",
+      "choose_rule": "Choose a rule",
+      "choose_status": "Choose a status"
+    },
+    "rule": {
+      "up_1": "Up to a whole number",
+      "up_005": "Up to 0.05",
+      "up_010": "Up to 0.10",
+      "ending": "Up to the ending {0}"
+    },
+    "preview": "Preview",
+    "totals": {
+      "change": "Will change: {0} products ({1} values)",
+      "change_one": "Will change: {0} product ({1} values)",
+      "change_one_value": "Will change: {0} product ({1} value)",
+      "same": "Already so: {0} values",
+      "same_one": "Already so: {0} value",
+      "invalid": "Cannot be changed: {0}"
+    },
+    "note": {
+      "at_or_below_price": "not above the price - no sale shown"
+    },
+    "notes": {
+      "at_or_below_price": "Compare-at price not above the price - Shopify shows no sale for these: {0} values",
+      "at_or_below_price_one": "Compare-at price not above the price - Shopify shows no sale for it: {0} value"
+    },
+    "reason": {
+      "negative": "the price would be below zero",
+      "empty": "there is no value to change",
+      "no_price": "the variant has no price",
+      "old_value_not_money": "the current price has more digits than the currency",
+      "invalid_result": "the result is not a price",
+      "refused": "refused by an extension",
+      "refused_by": "refused by the extension {0}",
+      "required": "the value would be empty",
+      "max_length": "the value would be longer than 255 characters",
+      "control_characters": "the value would hold a line break or a tab",
+      "min": "the price would be below the minimum",
+      "max": "the price would be above the maximum",
+      "decimals": "the price would have more digits than the currency",
+      "type": "not a value of this field",
+      "one_of": "not one of this field's values"
+    },
+    "estimate": "About {0} at the speed Shopify allows this store ({1} API units a second).",
+    "estimate_assumed": "The store's speed is not known yet; counted as Shopify's Standard plan.",
+    "warning": {
+      "sync": "While the operation runs, pause apps that sync prices or stock. A value another program writes over ours is a discrepancy, and the queue of operations stops until someone continues it.",
+      "after_write": "In the last {1} days other programs changed {0} values after our operations: typically {2} min after our write, at most {3} min.",
+      "after_write_one": "In the last {1} days another program changed {0} value after our operations, {2} min after our write."
+    },
+    "duration": {
+      "under_minute": "under a minute",
+      "minutes": "{0} min",
+      "hours": "{0} h {1} min"
+    },
+    "tab": {
+      "all": "All"
+    },
+    "outcome": {
+      "change": "Will change",
+      "same": "Already so",
+      "invalid": "Cannot be changed"
+    },
+    "column": {
+      "product": "Product",
+      "variant": "Variant",
+      "was": "Was",
+      "becomes": "Becomes",
+      "outcome": "Result"
+    },
+    "page": "Page {0} of {1}",
+    "confirm_prompt": "{0} products will change. Type their number to confirm.",
+    "confirm_prompt_one": "{0} product will change. Type the number to confirm.",
+    "confirm": "Confirm",
+    "preview_only": "You can preview, but applying needs the store owner's permission.",
+    "preview_only_products": "You can preview, but your Shopify permissions don't allow editing products.",
+    "preview_only_prices": "You can preview, but your Shopify permissions don't allow editing prices.",
+    "preview_only_inventory": "You can preview, but your Shopify permissions don't allow editing SKUs and barcodes.",
+    "preview_only_unprobed": "You can preview, but only the store owner can change this field through Mintwort for now.",
+    "confirmed": "The number is right: {0} products. The operation is confirmed; its progress is on the bar at the top of the page.",
+    "confirmed_one": "The number is right: {0} product. The operation is confirmed; its progress is on the bar at the top of the page.",
+    "nothing_to_change": "Nothing would change: there is nothing to confirm.",
+    "error": {
+      "choose_action": "Choose a field and an action.",
+      "nothing_checked": "No rows are checked.",
+      "choose_rule": "Choose a rule of rounding, or untick it.",
+      "choose_status": "Choose the status to set.",
+      "tags": "Type at least one tag.",
+      "percent": "Type a percent, for example 10 or 12.5.",
+      "amount": "Type an amount in the shop's currency.",
+      "count_mismatch": "The number does not match: {0} products will change.",
+      "count_mismatch_one": "The number does not match: {0} product will change.",
+      "invalid_field": "This field cannot be edited in bulk.",
+      "invalid_action": "The action or its value is not accepted.",
+      "invalid_selection": "The selection is not valid.",
+      "empty_selection": "No products to change.",
+      "expired": "The preview is more than an hour old. Make it again.",
+      "not_ready": "The preview is not finished yet.",
+      "replaced": "A newer preview replaced this one.",
+      "nothing_to_change": "Nothing would change.",
+      "not_found": "The preview is not there any more. Make it again.",
+      "unknown": "Something went wrong. Try again.",
+      "overlap": "Products of the selection already in operation #{1} (field {2}): {0}. Wait until it ends and make the preview again.",
+      "already_confirmed": "This preview is confirmed already: its operation is in the bar above.",
+      "preview_not_queued": "The preview could not be started. Try again in a minute.",
+      "preview_failed": "The preview could not be prepared. Try again."
+    },
+    "building": {
+      "starting": "Preparing the preview…",
+      "progress": "Preparing the preview: {0} of {1} products.",
+      "stuck": "The preview is waiting for Mintwort's background work and has not moved for a minute. If it still does not move in a few minutes, close this and preview again."
+    }
+  },
+  "operations": {
+    "title": "Operations",
+    "what": "{0} — {1} products",
+    "what_one": "{0} — {1} product",
+    "action": {
+      "increase_percent": "+{0}%",
+      "decrease_percent": "−{0}%",
+      "increase_fixed": "+{0}",
+      "decrease_fixed": "−{0}",
+      "round": "rounded",
+      "from_price": "set from the price +{0}%",
+      "set": "set to {0}",
+      "clear": "cleared",
+      "add_tags": "“{0}” added",
+      "remove_tags": "“{0}” removed",
+      "set_tags": "replaced with “{0}”",
+      "prepend": "“{0}” added at the start",
+      "append": "“{0}” added at the end",
+      "replace": "“{0}” replaced with “{1}”",
+      "rollback": "Rollback of operation #{0} ({1})"
+    },
+    "round": {
+      "up_1": "rounded up to a whole number",
+      "up_005": "rounded up to 0.05",
+      "up_010": "rounded up to 0.10",
+      "ending": "rounded up to the ending {0}"
+    },
+    "status": {
+      "queued": "Queued (#{0})",
+      "running": "Running",
+      "waiting_paused": "Waiting — writing paused",
+      "stopping": "Stopping",
+      "cancelled": "Stopped",
+      "stopped_no_access": "Stopped: the author no longer has access to this tool",
+      "stopped_shopify_scope": "Stopped: the author's Shopify permissions no longer allow editing products",
+      "stopped_shopify_prices": "Stopped: the author's Shopify permissions no longer allow editing prices",
+      "stopped_shopify_inventory": "Stopped: the author's Shopify permissions no longer allow editing SKUs and barcodes",
+      "stopped_tool_gone": "Stopped: this tool is no longer available in the store",
+      "stopped_not_in_plan": "Stopped: this tool is no longer included in the store's plan",
+      "stopped_lab_off": "Stopped: this lab tool was switched off for the store",
+      "stopped_no_plan": "Stopped: the store's plan could not be read",
+      "stopped_no_reserve": "Stopped: the operation held no points",
+      "done": "Finished",
+      "done_discrepancies": "Finished, with discrepancies",
+      "done_errors": "Finished, with errors"
+    },
+    "progress": {
+      "queued": "{0} products; it starts when the operation ahead ends",
+      "queued_one": "{0} product; it starts when the operation ahead ends",
+      "queued_held": "{0} products; it waits: the queue is paused",
+      "queued_held_one": "{0} product; it waits: the queue is paused",
+      "queued_held_by": "{0} products; it waits: the queue is held by {1}",
+      "queued_held_by_one": "{0} product; it waits: the queue is held by {1}",
+      "running": "{0} of {1} ({2}%)",
+      "left": "~{0} left",
+      "cancelled": "Stopped: written {0} of {1}",
+      "done": "Finished: {0} of {1}, discrepancies {2}",
+      "done_purged": "Finished: {0} of {1}",
+      "queue_goes_on": "the queue goes on"
+    },
+    "item": {
+      "applied": "Written",
+      "waiting": "Waiting",
+      "conflict": "Skipped: changed in Shopify",
+      "failed": "Error",
+      "cancelled": "Cancelled by the stop",
+      "replaced": "Replaced by a later edit"
+    },
+    "tab": {
+      "all": "All",
+      "discrepancies": "Discrepancies ({0})"
+    },
+    "column": {
+      "status": "Status",
+      "when": "Date",
+      "author": "Author",
+      "tool": "Tool",
+      "what": "What changed",
+      "products": "Written"
+    },
+    "details": "Details",
+    "details_title": "Operation",
+    "stop": "Stop",
+    "stop_confirm": "Stop the operation? Products not written yet will not be written; what is written stays.",
+    "stop_queued_confirm": "Take the operation out of the queue? Nothing of it has been written.",
+    "stop_yes": "Stop it",
+    "stop_no": "Keep going",
+    "rollback": "Roll back what was written",
+    "history_rollback": "Roll back",
+    "rollback_hint": "Put back the values this operation wrote. You see what will change before anything is written.",
+    "rolled_back": "rolled back: #{0}",
+    "purged": "Older than {0} days: its values were removed from the journal, so it can no longer be rolled back.",
+    "purged_details": "This operation is older than {0} days. On {1} its values and its report of discrepancies were removed from the journal: the list of its products is gone, and it can no longer be rolled back.",
+    "purged_items": "The list of products is gone: the values of an operation older than {0} days are removed from the journal.",
+    "open_source": "Open operation #{0}",
+    "close": "Close",
+    "open": "Open",
+    "written_products": "Written products: {0}",
+    "products_written": "{0} of {1}",
+    "author_you": "You",
+    "history_empty": "No operations yet. A bulk edit started from Products shows up here, with its details and a way to roll it back.",
+    "no_items": "No rows with this status.",
+    "no_discrepancies": "No discrepancies.",
+    "held": {
+      "status": "Queue paused",
+      "text": "Other programs changed {0} values around this operation. The next operation waits until someone continues the queue.",
+      "text_one": "Another program changed {0} value around this operation. The next operation waits until someone continues the queue.",
+      "report": "Report",
+      "continue": "Continue the queue",
+      "operation": "Operation #{0}",
+      "by": "operations {0}",
+      "by_one": "operation {0}",
+      "number": "#{0}",
+      "list_and": "{0} and {1}"
+    },
+    "report": {
+      "intro": "Values changed outside Mintwort around this operation. Shopify does not say which program changed them.",
+      "sku": "SKU",
+      "field": "Field",
+      "ours": "Ours",
+      "theirs": "Theirs",
+      "when": "When",
+      "what": "What happened",
+      "before": "Before our write: not written",
+      "after": "{0} min after our write",
+      "after_under_minute": "Less than a minute after our write"
+    },
+    "load_failed": "Could not load the operation; it will be asked again.",
+    "started_by_you": "Started by you",
+    "started_by": "Started by {0}",
+    "error": {
+      "gone": "the product or variant is no longer in the shop"
+    },
+    "who_you": "you",
+    "released": {
+      "continue": "Queue continued by {0}.",
+      "rollback": "Queue continued by {0}: rollback #{1} started."
+    }
+  },
+  "rollback": {
+    "title": "Roll back operation #{0}",
+    "intro": "Every value this operation wrote goes back to what it was before the operation - whatever was changed since, in the Shopify admin, by another app or by another operation.",
+    "releases_queue": "This operation holds the queue with its discrepancies. Confirming the rollback continues the queue; the details of the operation keep who did it and why.",
+    "totals": {
+      "change": "Will return: {0} products ({1} values)",
+      "change_one": "Will return: {0} product ({1} values)",
+      "change_one_value": "Will return: {0} product ({1} value)",
+      "same": "Already as before the operation: {0} values",
+      "same_one": "Already as before the operation: {0} value",
+      "gone": "Gone from the shop: {0} products ({1} values)",
+      "gone_one": "Gone from the shop: {0} product ({1} values)",
+      "gone_one_value": "Gone from the shop: {0} product ({1} value)",
+      "gone_values": "Gone from the shop: {0} values",
+      "gone_values_one": "Gone from the shop: {0} value"
+    },
+    "outcome": {
+      "change": "Will return",
+      "same": "Already as before",
+      "invalid": "Gone from the shop"
+    },
+    "column": {
+      "now": "Now",
+      "returns": "Before the operation"
+    },
+    "confirm_prompt": "{0} products will return. Type their number to confirm.",
+    "confirm_prompt_one": "{0} product will return. Type the number to confirm.",
+    "confirmed": "The number is right: {0} products. The rollback is confirmed; its progress is on the bar at the top of the page.",
+    "confirmed_one": "The number is right: {0} product. The rollback is confirmed; its progress is on the bar at the top of the page.",
+    "nothing_to_return": "Nothing would return: there is nothing to confirm.",
+    "error": {
+      "not_reversible": "This operation cannot be rolled back. A rollback is not rolled back in turn: to have the values again, run the operation again.",
+      "not_over": "The operation has not ended yet.",
+      "nothing_written": "The operation wrote nothing: there is nothing to roll back.",
+      "purged": "This operation is older than {0} days: its values were removed from the journal, so it can no longer be rolled back.",
+      "count_mismatch": "The number does not match: {0} products will return.",
+      "count_mismatch_one": "The number does not match: {0} product will return."
+    }
+  },
+  "inbox": {
+    "title": "Inbox",
+    "view": {
+      "open": "Open",
+      "open_count": "Open ({0})",
+      "snoozed": "Snoozed",
+      "closed": "Closed"
+    },
+    "empty": {
+      "open": "Nothing needs your attention.",
+      "snoozed": "Nothing is snoozed.",
+      "closed": "Nothing closed yet."
+    },
+    "severity": {
+      "info": "Info",
+      "warning": "Warning",
+      "critical": "Critical"
+    },
+    "platform": "Mintwort",
+    "type": {
+      "operation_discrepancies": "Another program changed {0} values around operation #{1}.",
+      "operation_discrepancies_one": "Another program changed {0} value around operation #{1}.",
+      "queue_held": "The next operation waits until someone continues the queue.",
+      "catalog_no_image": "{0} products have no image.",
+      "catalog_no_image_one": "{0} product has no image.",
+      "catalog_zero_price": "{0} products have a variant priced at 0.",
+      "catalog_zero_price_one": "{0} product has a variant priced at 0.",
+      "catalog_no_description": "{0} products have an empty description.",
+      "catalog_no_description_one": "{0} product has an empty description.",
+      "catalog_no_image_none": "No product is without an image any more.",
+      "catalog_zero_price_none": "No variant is priced at 0 any more.",
+      "catalog_no_description_none": "No product has an empty description any more.",
+      "catalog_described": "Descriptions checked so far: {0} of {1} products. The rest are read in the background.",
+      "lab_exit": "The lab tool “{0}” leaves the lab on {1}.",
+      "lab_exit_plans": "After that it is part of these plans: {0}.",
+      "tool_retiring": "The tool “{0}” retires on {1}.",
+      "unknown": "{0}: {1}"
+    },
+    "products_more": "and {0} more",
+    "product_untitled": "Product #{0}",
+    "details": "Details",
+    "dismiss": "Dismiss",
+    "snooze_day": "Snooze for a day",
+    "snooze_week": "Snooze for a week",
+    "snoozed_until": "Snoozed until {0}.",
+    "resolved_itself": "Resolved by itself on {0}.",
+    "dismissed_by": "Dismissed by {0} on {1}.",
+    "dismissed": "Dismissed on {0}.",
+    "status": {
+      "applied": "Applied on {0}.",
+      "delegated": "Handed to an agent on {0}."
+    },
+    "page": "Page {0} of {1}",
+    "error": {
+      "not_open": "This event was already dealt with. The list is up to date now.",
+      "unknown": "Could not do that. Try again."
+    }
+  },
+  "points": {
+    "title": "Points",
+    "load_failed": "The store's points could not be loaded. Reload the page.",
+    "plan": "Plan: {0}",
+    "plan_trial": "Plan: {0} (trial)",
+    "plan_frozen": "Plan: {0} — Shopify has paused billing for the subscription",
+    "available": "{0} points available",
+    "available_one": "{0} point available",
+    "allotted": {
+      "free": "Free plan: {0} points a month",
+      "trial": "Trial: {0} points",
+      "paid": "This billing cycle: {0} points"
+    },
+    "reserved": "{0} points held by running operations",
+    "reserved_one": "{0} point held by a running operation",
+    "renewal": {
+      "on": "Renews to {1} points on {0}.",
+      "trial_end": "The paid plan starts on {0} with {1} points.",
+      "after_first_paid_cycle": "New points come with the second billing cycle of the paid plan.",
+      "ends": "Plan points until {0}, then the Free plan: up to {1} points a month."
+    },
+    "upgrade": "Upgrade plan",
+    "change_plan": "Change plan",
+    "frozen": "Shopify has paused billing for your Mintwort subscription. Until it resumes, no new plan points arrive.",
+    "low": "Only {0} points left.",
+    "low_one": "Only {0} point left.",
+    "checked": "Plan last checked with Shopify: {0}.",
+    "not_checked": "Plan not checked with Shopify yet.",
+    "check_failed": "The last check, {0}, did not get through: the plan shown is from before it.",
+    "bar": "{0} points available",
+    "bar_one": "{0} point available",
+    "kind": {
+      "accrual": "Added",
+      "manual": "Adjusted by Mintwort support",
+      "reserve": "Held",
+      "spend": "Settled",
+      "release": "Released: nothing written",
+      "lapse": "Expired",
+      "cut": "Reduced on moving to Free",
+      "overdraft": "Overdraft"
+    },
+    "history": {
+      "title": "History of points",
+      "load_failed": "The history could not be loaded. Reload the page.",
+      "empty": "No movements yet.",
+      "page": "Page {0} of {1}",
+      "system": "Mintwort",
+      "agent": "Agent {0}",
+      "operation": "operation #{0}",
+      "edit": "edit #{0}",
+      "column": {
+        "when": "When",
+        "change": "Change",
+        "balance": "Available after",
+        "held": "Held after",
+        "what": "What",
+        "who": "Who",
+        "note": "Note"
+      }
+    },
+    "preview": {
+      "free": "This costs no points.",
+      "uses": "Uses {0} points; {1} will be left.",
+      "short": "Not enough points: this needs {0}, the store has {1}.",
+      "narrow": "Select fewer products and preview again.",
+      "wait": "Or wait for new points.",
+      "renewal_short": "Waiting won't help: even a full renewal brings {0} points.",
+      "upgrade": "Or move to a plan with more points."
+    }
+  }
+}

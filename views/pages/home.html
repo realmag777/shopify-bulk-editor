@@ -1,0 +1,90 @@
+{% extends "layout.html" %}
+
+{# Stage 0 home page: proof that installation worked, in the plainest form
+   possible.
+
+   The facts are filled in by /app/home.js rather than rendered here, and that
+   is deliberate. A document request carries no Authorization header, so the
+   server cannot identify the shop from it without trusting a query parameter.
+   The browser can: App Bridge gives it an ID token, home.js sends it to
+   /api/system/status, and that endpoint - behind the session middleware -
+   performs the install and answers with what is actually in the database.
+
+   So the credential travels in a header, never in a URL, and the page shows
+   real state rather than an optimistic guess. #}
+
+{% block content %}
+<h1 class="sbe-title">{{ t("home.welcome") }}</h1>
+
+{# First acquaintance (stage 9, step 5): what Mintwort does and the first   #}
+{# three steps - words and links only, no data. The links are plain ones,  #}
+{# as the menu's; a page the person may not open answers with its refusal. #}
+<section class="sbe-intro">
+    <p class="sbe-intro-lead">{{ t("home.intro") }}</p>
+    <h2 class="sbe-intro-title">{{ t("home.first_steps") }}</h2>
+    <ol class="sbe-first-steps">
+        <li>
+            <strong>{{ t("home.step_find") }}</strong>
+            <span>{{ t("home.step_find_text") }}</span>
+            <a href="/app/products">{{ t("home.step_find_link") }}</a>
+        </li>
+        <li>
+            <strong>{{ t("home.step_change") }}</strong>
+            <span>{{ t("home.step_change_text") }}</span>
+        </li>
+        <li>
+            <strong>{{ t("home.step_follow") }}</strong>
+            <span>{{ t("home.step_follow_text") }}</span>
+            <a href="/app/operations">{{ t("home.step_follow_link") }}</a>
+        </li>
+    </ol>
+    {% if billing %}<p class="sbe-intro-points">{{ t("home.points_note") }}</p>{% endif %}
+</section>
+
+{# The shop's points and plan (stage 7, step 5): drawn by /app/points.js from #}
+{# GET /api/points; the history of the points for the owner, below it.       #}
+{# BILLING - off in the open edition (D-129): no card, no history.           #}
+{% if billing %}
+<section id="sbe-points" class="sbe-points-card" hidden></section>
+<section id="sbe-points-history" class="sbe-points-history-card" hidden></section>
+{% endif %}
+
+<h2 class="sbe-intro-title">{{ t("home.title") }}</h2>
+<div id="sbe-status" data-state="loading">
+    <p class="sbe-loading">{{ t("common.loading") }}…</p>
+
+    <div class="sbe-warn-slot" hidden>
+        <div class="sbe-flash sbe-flash--warn" role="alert">{{ t("home.needs_reauth") }}</div>
+    </div>
+
+    <dl class="sbe-facts" hidden>
+        <dt>{{ t("home.shop") }}</dt>
+        <dd data-fact="domain">—</dd>
+
+        <dt>{{ t("home.shop_id") }}</dt>
+        <dd data-fact="id">—</dd>
+
+        <dt>{{ t("home.status") }}</dt>
+        <dd data-fact="status">—</dd>
+
+        <dt>{{ t("home.auth_state") }}</dt>
+        <dd data-fact="authState">—</dd>
+
+        <dt>{{ t("home.database") }}</dt>
+        <dd><code data-fact="dbName">—</code></dd>
+
+        <dt>{{ t("home.installed_at") }}</dt>
+        <dd data-fact="installedAt">—</dd>
+    </dl>
+
+    <p class="sbe-ok" hidden>{{ t("home.ready") }}</p>
+
+    <div class="sbe-error-slot" hidden>
+        <div class="sbe-flash sbe-flash--warn" role="alert" data-fact="error"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/app/home.js"></script>
+{% endblock %}

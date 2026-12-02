@@ -1,0 +1,53 @@
+# Shopify app configuration - fill in the four values marked FILL IN, then
+# release it with `shopify app deploy` (docs/INSTALL.md, step 10).
+#
+# Learn more at https://shopify.dev/docs/apps/build/cli-for-apps/app-configuration
+
+# FILL IN: the Client ID of your app (Dev Dashboard -> your app -> Settings).
+client_id = "YOUR_CLIENT_ID"
+# FILL IN: the name your staff will see in the Shopify admin.
+name = "Bulk Editor"
+# FILL IN: the address of your server, the same as APP_URL in .env.
+application_url = "https://editor.example.com"
+embedded = true
+
+[access_scopes]
+# What the editor reads and writes: products only. Shopify shows this list
+# when the app is installed.
+scopes = "read_products,write_products"
+
+# Managed installation: Shopify performs the install and the app signs in by
+# token exchange, so it serves no OAuth callback. Shopify still requires one
+# redirect URL.
+[auth]
+# FILL IN: your server's address followed by /auth/callback.
+redirect_urls = [ "https://editor.example.com/auth/callback" ]
+
+[webhooks]
+# The same version as SHOPIFY_API_VERSION in .env: payloads are parsed by it.
+api_version = "2026-07"
+
+# The app being removed, and the three compliance topics. The editor stores no
+# customer data: customers/* are answered and recorded, shop/redact drops the
+# shop's database. `uri` is relative: it follows application_url.
+[[webhooks.subscriptions]]
+topics = [ "app/uninstalled" ]
+compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+uri = "/webhooks"
+
+# The catalogue: products changed in Shopify reach the editor's mirror at once;
+# bulk_operations/finish tells a running full sync its export is ready.
+[[webhooks.subscriptions]]
+topics = [
+  "bulk_operations/finish",
+  "products/create",
+  "products/update",
+  "products/delete",
+]
+uri = "/webhooks"
+
+[build]
+include_config_on_deploy = true
+# Development with `shopify app dev` rewrites the URLs to its tunnel; on a
+# server they stay as written above.
+automatically_update_urls_on_dev = false

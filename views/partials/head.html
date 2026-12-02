@@ -1,0 +1,21 @@
+{# Origin: sbe-reference/new-wolf-site/views/partials/head-meta.html (ADAPT) #}
+{# Only the technical half survives. Everything that served search engines -    #}
+{# robots, canonical, hreflang, og:*, twitter:*, schema, verification - is gone: #}
+{# this page renders inside the Shopify admin and is never indexed              #}
+{# (SOURCES 3.2). The inline critical CSS the donor had here is gone too;       #}
+{# stylesheets are ordinary <link> tags now (D-030).                            #}
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+        <title>{% if pageTitle %}{{ pageTitle }} — {{ appName }}{% else %}{{ appName }}{% endif %}</title>
+
+        {# App Bridge reads the client id from this meta tag, and the script must #}
+        {# come from Shopify's CDN unbundled so it can update itself.             #}
+        <meta name="shopify-api-key" content="{{ shopifyApiKey }}">
+        <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
+
+        <link rel="stylesheet" href="/css/app.css">
+        {% for href in extraStyles %}
+        <link rel="stylesheet" href="{{ href }}">
+        {% endfor %}

@@ -1,0 +1,33 @@
+# How Shopify CLI runs our web process in development.
+#
+# There is no React Router template and no front-end build (D-003): one Express
+# process serves both the pages and the API. The CLI starts the command below,
+# opens a tunnel, points the app URL at it, and passes SHOPIFY_API_KEY,
+# SHOPIFY_API_SECRET, APP_URL/HOST, PORT and SCOPES into the process
+# environment (DECISIONS S-11).
+#
+# config.js reads those from the environment, and dotenv does not overwrite a
+# variable that is already set - so the CLI's values win over .env with no extra
+# logic anywhere.
+#
+# The worker is NOT started here. It runs as its own process with
+# `npm run worker`, because the CLI manages one command per web role and the
+# worker has no HTTP surface to tunnel to.
+
+# Both roles, because this is a single process.
+#
+# The CLI runs a reverse proxy in front of the app and routes by path prefix.
+# The frontend role is what receives the ROOT path; a backend-only web gets
+# mounted under a prefix and leaves the proxy with no default target, so the
+# first request Shopify makes - to the app URL, which is the tunnel root -
+# comes back as "Invalid path" with a 500 from the proxy itself, before our app
+# is ever reached. The documentation says it plainly: "In the case of a
+# single-process app, include `backend` in the list of roles as well."
+roles = ["frontend", "backend"]
+
+# Our webhook route. The CLI uses this when it needs to know where webhook
+# deliveries land; it matches the `uri` in shopify.app.toml.
+webhooks_path = "/webhooks"
+
+[commands]
+dev = "npm run dev"

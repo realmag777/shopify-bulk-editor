@@ -1,0 +1,562 @@
+/* The product page (stage 2). Ours, not the plugin's: loaded after the UI
+   library's stylesheets, on this page only (src/http/routes/pages.js), with
+   the page's body class sbe-page-products. I-079. */
+
+/* The page takes the whole width of the admin's frame, with a small margin.
+   The other pages keep the 880px column of app.css. */
+.sbe-page-products .sbe-main {
+    max-width: none;
+    padding: 16px 12px 32px;
+}
+
+/* Alignment by column, header and footer included: text from the left, the
+   price from the right. The plugin centred everything. Wide screens only -
+   under 769px mobile.css lays rows out as cards, and those stay as they are. */
+@media (min-width: 769px) {
+    #sbe-products-table data-table-cell[data-key="title"],
+    #sbe-products-table data-table-cell[data-key="status"],
+    #sbe-products-table data-table-cell[data-key="vendor"],
+    #sbe-products-table data-table-cell[data-key="product_type"],
+    #sbe-products-table data-table-cell[data-key="sku"],
+    #sbe-products-table data-table-cell[data-key="updated_at"],
+    data-table.product-variants data-table-cell[data-key="title"],
+    data-table.product-variants data-table-cell[data-key="sku"] {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    #sbe-products-table data-table-cell[data-key="price"],
+    data-table.product-variants data-table-cell[data-key="price"],
+    data-table.product-variants data-table-cell[data-key="compare_at_price"] {
+        justify-content: flex-end;
+        text-align: right;
+    }
+}
+
+/* The price cell: the price or the range on one line, and under it, for a
+   product with several variants, a small badge that opens them. */
+.sbe-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.sbe-price-amount {
+    white-space: nowrap;
+}
+
+.sbe-variants-badge {
+    display: inline-block;
+    padding: 0 8px;
+    border-radius: 9px;
+    background: var(--tg-l, #eaf6fd);
+    color: var(--tg-d, #1a96d4);
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.sbe-variants-badge:hover,
+.sbe-variants-badge:focus {
+    background: var(--tg, #2aabee);
+    color: #fff;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .sbe-price {
+        align-items: center;
+    }
+}
+
+/* The toolbar above the table (I-083): the search box on the left; on the
+   right, rows per page (D-063) and, when there are pages, the top pagination
+   at the very end. A flex row of its own instead of the plugin's float: next
+   to its floated toolbar the pagination collapsed and slid under it. Without
+   pagination the switch still sits at the right end. */
+.sbe-page-products .botoscope-products-search-container {
+    float: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+    margin-bottom: 7px;
+}
+
+/* As tall as the row, as it was in the plugin's toolbar. */
+.sbe-page-products .botoscope-products-search-input {
+    flex: 1 1 360px;
+    align-self: stretch;
+    min-width: 0;
+    max-width: 640px;
+}
+
+.sbe-toolbar-end {
+    margin-left: auto;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+}
+
+/* The caption never wraps and never grows. */
+.sbe-per-page-label {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.sbe-toolbar-end > .data-table-pagination {
+    margin: 0 0 0 8px;
+}
+
+/* One page: the pagination is an empty box - it takes no room. */
+.sbe-toolbar-end > .data-table-pagination:empty {
+    display: none;
+}
+
+/* The filters (stage 9, step 4): one line under the toolbar that wraps,
+   each caption above its field; the buttons at the foot of the fields. */
+.sbe-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 12px;
+    margin-bottom: 9px;
+    padding: 8px 10px;
+    border: 1px solid #d6e4ee;
+    border-radius: 4px;
+    background: #f7fafc;
+}
+
+.sbe-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 13px;
+}
+
+.sbe-filter-caption {
+    color: var(--sbe-muted);
+    white-space: nowrap;
+}
+
+.sbe-filter input[type="text"] {
+    width: 130px;
+}
+
+/* The base stylesheet stretches every list to its box (base.css); here a
+   list is as wide as its words. */
+.sbe-filter select {
+    width: auto;
+    min-width: 90px;
+}
+
+/* The status list in its cell (the admin check 28.10, F-2): with the base
+   padding - 12 px left, 32 px right for the arrow - a narrow Status column
+   cut the word to "Dra" and hid the arrow. In the cell the padding is tight
+   and the arrow near the edge; the list fills the cell and no more - wider,
+   the next column covered its arrow. */
+#sbe-products-table data-table-cell[data-key="status"] select {
+    width: 100%;
+    min-width: 0;
+    min-height: 30px;
+    margin-right: 0;
+    padding: 4px 20px 4px 4px;
+    font-size: 13px;
+    /* The cell's list opens focused, and base.css's select:focus sets the
+       whole background - the arrow went with it; this rule outweighs it. */
+    background-color: #fff;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%234CAF50'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 14px;
+}
+
+/* The buttons stand as tall as the fields beside them. */
+.sbe-filters > .botoscope-btn {
+    min-height: 38px;
+}
+
+.sbe-filter-price-min input[type="text"],
+.sbe-filter-price-max input[type="text"] {
+    width: 80px;
+}
+
+/* The tag: has / has not, and the tag beside it. */
+.sbe-filter-tag-has {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    column-gap: 6px;
+    max-width: 260px;
+}
+
+.sbe-filter-tag-has .sbe-filter-caption {
+    flex: 0 0 100%;
+}
+
+/* The checkbox sits where the fields' boxes are. */
+.sbe-filter-sku-empty {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+}
+
+.sbe-filters-note {
+    color: var(--sbe-muted);
+    font-size: 13px;
+}
+
+.sbe-filters-note[hidden] {
+    display: none;
+}
+
+/* An empty list: the words above the table say why, so the table's own
+   "No data" row (id -1, table.js show_no_records) is not shown twice. */
+.sbe-products-is-empty data-table-row[data-id="-1"] {
+    display: none;
+}
+
+/* A phone: mobile.css stacks the toolbar; the right-hand side takes a line of
+   its own and may wrap, the pagination after the switch. */
+@media (max-width: 768px) {
+    /* The toolbar is a column here, and a flex basis would be a height. */
+    .sbe-page-products .botoscope-products-search-input {
+        flex: 0 0 auto;
+        max-width: none;
+    }
+
+    .sbe-toolbar-end {
+        margin-left: 0;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .sbe-toolbar-end > .data-table-pagination {
+        margin: 0;
+    }
+}
+
+/* Editing in place (stage 3, I-090). After an edited value, a small round icon
+   of its edit's state; the glyph is here, the words are its title. A conflict
+   and a failure open a panel under the value with their two ways out. */
+.sbe-edit-state {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin-left: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    font: 700 12px/18px 'Nunito', sans-serif;
+    cursor: default;
+}
+
+/* What an edit waits to write, under the current value - small, grey, italic:
+   marked as waiting, never shown as if written (the message of 07.10, 12:57).
+   The cell is a row of flex items: it wraps, and the line takes one of its own. */
+data-table-cell:has(> .sbe-edit-next) {
+    flex-wrap: wrap;
+}
+
+.sbe-edit-next {
+    display: block;
+    flex-basis: 100%;
+    text-align: inherit;
+    margin-top: 2px;
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.3;
+    color: #7d858c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sbe-edit-pending::before { content: "\2026"; }
+.sbe-edit-sending::before { content: "\21BB"; }
+.sbe-edit-applied::before { content: "\2713"; }
+.sbe-edit-failed::before { content: "\2715"; }
+.sbe-edit-conflict::before { content: "!"; }
+.sbe-edit-replaced::before { content: "\21C4"; }
+
+.sbe-edit-pending,
+.sbe-edit-replaced {
+    color: #7d858c;
+}
+
+.sbe-edit-sending {
+    color: var(--tg-d, #1a96d4);
+}
+
+.sbe-edit-applied {
+    color: #2e8f4e;
+}
+
+.sbe-edit-failed,
+.sbe-edit-conflict {
+    color: #fff;
+    cursor: pointer;
+}
+
+.sbe-edit-failed {
+    background: #c9331e;
+}
+
+.sbe-edit-conflict {
+    background: #d17b00;
+}
+
+/* The row grows while the panel is open: the table cuts off what hangs out of
+   it (overflow-y: hidden in table.css), so the panel is part of the cell. */
+data-table-cell.sbe-has-panel {
+    flex-wrap: wrap;
+}
+
+.sbe-edit-panel {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border: 1px solid #d5d8dc;
+    border-radius: 8px;
+    background: #fff;
+    text-align: left;
+    white-space: normal;
+    cursor: default;
+    /* The buttons below lay themselves out by the panel's own width. */
+    container-type: inline-size;
+    /* Never narrower than a button that names a price in full: in a narrow
+       cell the panel reaches over its neighbour, drawn above it - the table
+       clips nothing sideways (D-074). */
+    min-width: 200px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.sbe-edit-panel p {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* The two ways out (D-074): side by side with a gap, of one width, each on
+   one line. A value too long for its button is cut short with an ellipsis;
+   the full words are in the button's title and in the line above. */
+.sbe-edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sbe-edit-action {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--tg-d, #1a96d4);
+    border-radius: 6px;
+    font: 600 12px/18px 'Nunito', sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+/* The one that keeps Shopify's value - filled. */
+.sbe-edit-action-primary {
+    background: var(--tg-d, #1a96d4);
+    color: #fff;
+}
+
+.sbe-edit-action-primary:hover,
+.sbe-edit-action-primary:focus-visible {
+    background: #147bb0;
+    border-color: #147bb0;
+}
+
+/* The other - outlined. */
+.sbe-edit-action-secondary {
+    background: #fff;
+    color: var(--tg-d, #1a96d4);
+}
+
+.sbe-edit-action-secondary:hover,
+.sbe-edit-action-secondary:focus-visible {
+    background: #e8f4fb;
+}
+
+/* A narrow cell: one under the other, each the panel's width, rather than
+   two halves too small for their words. */
+@container (max-width: 239px) {
+    .sbe-edit-actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .sbe-edit-action {
+        flex: 0 0 auto;
+        padding: 4px 6px;
+    }
+}
+
+/* ─── A mass operation (stage 5, step 2; D-096) ──────────────────────────── */
+
+/* The toolbar button - on everything the search finds, while nothing is
+   checked - and the bar that takes its place once rows are checked. */
+.sbe-bulk-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.sbe-bulk-all {
+    margin-left: 12px;
+}
+
+.sbe-selection-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+    padding: 8px 12px;
+    background: #e8f4fb;
+    border: 1px solid #2f71b1;
+    border-radius: 4px;
+}
+
+.sbe-selection-bar[hidden] {
+    display: none;
+}
+
+.sbe-selected-count {
+    color: #1f4e79;
+}
+
+.sbe-row-select,
+.sbe-page-select {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Wide screens: the table is as tall as its rows - the page scrolls, not the
+   table (D-117 item 9). Sideways it scrolls itself, as data-table does
+   (table.css), with the checkboxes stuck on the left - always the first
+   column, narrow, not movable (D-096). Under 769px mobile.css lays rows out
+   as cards, and those stay as they are. */
+@media (min-width: 769px) {
+    /* Sideways the table scrolls itself, never down: base.css sets
+       data-table to overflow: visible and the body to overflow-x: hidden, so
+       without this a table wider than the frame lost its right-hand columns
+       (06.10: gone with the height limit that morning, I-130). */
+    #sbe-products-table {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    #sbe-products-table data-table-cell[data-key="select"] {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        justify-content: center;
+        padding: 0.5em 0;
+        background: #fff;
+    }
+
+    #sbe-products-table data-table-row:nth-child(2n):nth-child(even) data-table-cell[data-key="select"] {
+        background: #f3f6fd;
+    }
+
+    #sbe-products-table data-table-head data-table-cell[data-key="select"],
+    #sbe-products-table data-table-foot data-table-cell[data-key="select"] {
+        z-index: 4;
+        background: #2f71b1;
+    }
+
+    /* The column after the checkboxes cannot move in front of them. */
+    #sbe-products-table data-table-head data-table-cell:nth-child(2) .data-table-move-col-left {
+        display: none;
+    }
+}
+
+/* The header stays in sight while the page scrolls (Rostislav, 06.10): under
+   the bar of the operations, for as long as the table goes on. The table
+   scrolls sideways itself (D-096), so position: sticky would stick to the
+   table, not to the page: a scroll-driven animation on the page's own scroll
+   moves the header down instead, drawn by the browser together with the
+   scroll. sticky-head.js measures where it starts and how far it goes, and
+   sets the class; a browser without such animations gets the same place from
+   it on each scroll. Wide screens only - a phone has cards. */
+@media (min-width: 769px) {
+    #sbe-products-table.sbe-head-sticky data-table-head {
+        position: relative;
+        z-index: 5;
+    }
+
+    @supports (animation-timeline: scroll()) {
+        #sbe-products-table.sbe-head-sticky data-table-head {
+            animation: sbe-head-stick linear both;
+            animation-timeline: scroll(root block);
+            animation-range: var(--sbe-head-start) var(--sbe-head-end);
+        }
+    }
+}
+
+@keyframes sbe-head-stick {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(var(--sbe-head-travel));
+    }
+}
+
+/* The button steps aside with the hidden attribute: display above would keep
+   it in sight otherwise. */
+.sbe-bulk-open[hidden] {
+    display: none;
+}
+
+/* The bulk edit buttons, in the page's blue - as .sbe-primary, which with
+   .sbe-secondary is in operations.css, on every page. */
+.sbe-bulk-open {
+    background: #2f71b1;
+    border: 1px solid #2f71b1;
+    border-radius: 4px;
+    color: #fff;
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+.sbe-bulk-open:hover {
+    background: #245b91;
+}
+
+/* Off the shop's plan (stage 7, step 5; R-63): seen, greyed, not pressed -
+   the words beside it say why. */
+.sbe-bulk-open:disabled,
+.sbe-bulk-open:disabled:hover {
+    background: #9fb3c8;
+    border-color: #9fb3c8;
+    cursor: not-allowed;
+}
+
+@media (min-width: 769px) {
+    /* The header and the footer reach the right edge as the rows do. */
+    #sbe-products-table data-table-head data-table-cell:last-child,
+    #sbe-products-table data-table-foot data-table-cell:last-child {
+        flex: 1;
+    }
+}

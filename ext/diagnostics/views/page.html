@@ -1,0 +1,226 @@
+{% extends "layout.html" %}
+
+{# Rendered inside the shared layout, so navigation, App Bridge and the client
+   state object come for free. Same pattern as the core home page: the shell is
+   server-rendered and the numbers arrive over the API, where a verified ID
+   token says which shop is asking - /api/ext/diagnostics/summary for this
+   page's own facts, the core /api/system/sync for everything about syncing. #}
+
+{% block content %}
+<h1 class="sbe-title">{{ t("diagnostics.title") }}</h1>
+
+<div id="sbe-diagnostics" data-state="loading">
+    {# Above everything else: a failed mandatory privacy webhook is a legal
+       request not carried out. Never cleaned away automatically; shown here,
+       in red, until somebody resolves it by hand (D-052). #}
+    <section class="sbe-flash sbe-flash--danger" role="alert" hidden data-section="compliance">
+        <strong>{{ t("diagnostics.compliance_title") }}</strong>
+        <p>{{ t("diagnostics.compliance_note") }}</p>
+        <table class="sbe-table" data-table="compliance">
+            <thead>
+                <tr>
+                    <th>{{ t("diagnostics.compliance_topic") }}</th>
+                    <th>{{ t("home.shop") }}</th>
+                    <th>{{ t("diagnostics.compliance_failed_at") }}</th>
+                    <th>{{ t("diagnostics.compliance_attempts") }}</th>
+                    <th>{{ t("diagnostics.compliance_reason") }}</th>
+                    <th>{{ t("diagnostics.compliance_job") }}</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    {# First thing on the page when it is on: a paused sync that nobody
+       remembers pausing must not look like a broken one (D-045). #}
+    <div class="sbe-flash sbe-flash--warn" role="alert" data-slot="paused-banner" hidden>
+        <strong>{{ t("diagnostics.paused_banner_title") }}</strong>
+        {{ t("diagnostics.paused_banner") }}
+    </div>
+
+    {# The same for writing (D-069): edits that wait for no visible reason
+       must not look like a stuck queue. #}
+    <div class="sbe-flash sbe-flash--warn" role="alert" data-slot="write-paused-banner" hidden>
+        <strong>{{ t("diagnostics.write_paused_banner_title") }}</strong>
+        {{ t("diagnostics.write_paused_banner") }}
+    </div>
+
+    <p class="sbe-loading">{{ t("common.loading") }}…</p>
+
+    <section hidden data-section="sync">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.sync") }}</h2>
+
+        {# Calm on purpose (D-046): a catalogue that changes all day is a
+           healthy catalogue, not an incident. #}
+        <div class="sbe-flash sbe-flash--info" data-slot="deletion-notice" hidden></div>
+        <div class="sbe-flash sbe-flash--info" data-slot="ignored-notice" hidden></div>
+
+        <dl class="sbe-facts">
+            <dt>{{ t("diagnostics.full_sync_status") }}</dt><dd data-fact="sync.status">—</dd>
+            <dt>{{ t("diagnostics.started") }}</dt><dd data-fact="sync.startedAt">—</dd>
+            <dt>{{ t("diagnostics.finished") }}</dt><dd data-fact="sync.finishedAt">—</dd>
+            <dt>{{ t("diagnostics.duration") }}</dt><dd data-fact="sync.duration">—</dd>
+            <dt>{{ t("diagnostics.export_created") }}</dt><dd data-fact="sync.exportCreatedAt">—</dd>
+            <dt>{{ t("diagnostics.products_read") }}</dt><dd data-fact="sync.products">—</dd>
+            <dt>{{ t("diagnostics.variants_read") }}</dt><dd data-fact="sync.variants">—</dd>
+            <dt>{{ t("diagnostics.mirror_current") }}</dt><dd data-fact="sync.mirrorCurrent">—</dd>
+            <dt>{{ t("diagnostics.removals_applied") }}</dt><dd data-fact="sync.complete">—</dd>
+            <dt>{{ t("diagnostics.note") }}</dt><dd data-fact="sync.reason">—</dd>
+            <dt>{{ t("diagnostics.cost") }}</dt><dd data-fact="sync.cost">—</dd>
+        </dl>
+
+        <p data-slot="progress" hidden></p>
+
+        <p>
+            <button type="button" class="sbe-button" data-action="full-sync">{{ t("diagnostics.run_full_sync") }}</button>
+            <span class="sbe-muted" data-slot="full-sync-result"></span>
+        </p>
+    </section>
+
+    <section hidden data-section="reconcile">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.reconcile") }}</h2>
+        <dl class="sbe-facts">
+            <dt>{{ t("diagnostics.last_run") }}</dt><dd data-fact="reconcile.lastRunAt">—</dd>
+            <dt>{{ t("diagnostics.outcome") }}</dt><dd data-fact="reconcile.outcome">—</dd>
+            <dt>{{ t("diagnostics.changed") }}</dt><dd data-fact="reconcile.changed">—</dd>
+            <dt>{{ t("diagnostics.written") }}</dt><dd data-fact="reconcile.written">—</dd>
+            <dt>{{ t("diagnostics.mark") }}</dt><dd data-fact="reconcile.mark">—</dd>
+            <dt>{{ t("diagnostics.daily_count") }}</dt><dd data-fact="reconcile.dailyCount">—</dd>
+            <dt>{{ t("diagnostics.cost") }}</dt><dd data-fact="reconcile.cost">—</dd>
+        </dl>
+    </section>
+
+    <section hidden data-section="runs">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.runs") }}</h2>
+        <table class="sbe-table" data-table="runs">
+            <thead>
+                <tr>
+                    <th>{{ t("diagnostics.kind") }}</th>
+                    <th>{{ t("diagnostics.started") }}</th>
+                    <th>{{ t("diagnostics.outcome") }}</th>
+                    <th>{{ t("diagnostics.duration") }}</th>
+                    <th>{{ t("diagnostics.requests") }}</th>
+                    <th>{{ t("diagnostics.requested") }}</th>
+                    <th>{{ t("diagnostics.actual") }}</th>
+                    <th>{{ t("diagnostics.throttled") }}</th>
+                    <th>{{ t("diagnostics.trigger") }}</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section hidden data-section="shop">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.shop") }}</h2>
+        <dl class="sbe-facts">
+            <dt>{{ t("home.shop") }}</dt><dd data-fact="shop.domain">—</dd>
+            <dt>{{ t("home.shop_id") }}</dt><dd data-fact="shop.id">—</dd>
+            <dt>{{ t("home.status") }}</dt><dd data-fact="shop.status">—</dd>
+            <dt>{{ t("home.auth_state") }}</dt><dd data-fact="shop.authState">—</dd>
+            <dt>{{ t("home.database") }}</dt><dd><code data-fact="shop.dbName">—</code></dd>
+        </dl>
+    </section>
+
+    <section hidden data-section="schema">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.schema") }}</h2>
+        <table class="sbe-table" data-table="schema">
+            <thead>
+                <tr>
+                    <th>{{ t("diagnostics.component") }}</th>
+                    <th>{{ t("diagnostics.version") }}</th>
+                    <th>{{ t("diagnostics.applied_at") }}</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section hidden data-section="mirror">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.mirror") }}</h2>
+        <dl class="sbe-facts">
+            <dt>{{ t("diagnostics.products") }}</dt><dd data-fact="mirror.products">—</dd>
+            <dt>{{ t("diagnostics.variants") }}</dt><dd data-fact="mirror.variants">—</dd>
+        </dl>
+    </section>
+
+    <section hidden data-section="queues">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.queues") }}</h2>
+        <table class="sbe-table" data-table="queues">
+            <thead>
+                <tr>
+                    <th>{{ t("diagnostics.queue") }}</th>
+                    <th>waiting</th><th>active</th><th>delayed</th><th>failed</th>
+                    <th>{{ t("diagnostics.last_failure") }}</th>
+                    <th>{{ t("diagnostics.failed_24h") }}</th>
+                    <th>completed</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section hidden data-section="events">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.events") }}</h2>
+        <table class="sbe-table" data-table="events">
+            <thead>
+                <tr>
+                    <th>{{ t("diagnostics.event_kind") }}</th>
+                    <th>{{ t("diagnostics.event_user") }}</th>
+                    <th>{{ t("diagnostics.event_at") }}</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    {# Development only: the section stays hidden unless the server says the
+       switch is available, and the server refuses to set it outside
+       development (D-045). #}
+    <section hidden data-section="pause">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.pause_title") }}</h2>
+        <div class="sbe-flash sbe-flash--warn">
+            <label class="sbe-toggle">
+                <input type="checkbox" data-action="pause">
+                <strong>{{ t("diagnostics.pause_label") }}</strong>
+            </label>
+            <p class="sbe-toggle-note">{{ t("diagnostics.pause_warning") }}</p>
+        </div>
+    </section>
+
+    {# Development only, as the switch above: the write worker holds a shop's
+       edits while it is on (D-064, item 3.4; D-069). #}
+    <section hidden data-section="write-pause">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.write_pause_title") }}</h2>
+        <div class="sbe-flash sbe-flash--warn">
+            <label class="sbe-toggle">
+                <input type="checkbox" data-action="write-pause">
+                <strong>{{ t("diagnostics.write_pause_label") }}</strong>
+            </label>
+            <p class="sbe-toggle-note">{{ t("diagnostics.write_pause_warning") }}</p>
+        </div>
+    </section>
+
+    {# Development only, as the switches above: stage 6, step 1 (D-114). What an
+       online token exchange says about the person who presses the button - as
+       signs only, never the address or the token - and whether the shop's
+       offline token still renews by its refresh token after it. #}
+    <section data-section="online-probe">
+        <h2 class="sbe-subtitle">{{ t("diagnostics.online_probe_title") }}</h2>
+        <p class="sbe-muted">{{ t("diagnostics.online_probe_note") }}</p>
+        <p>
+            <button type="button" class="sbe-button" data-action="online-probe">{{ t("diagnostics.online_probe_run") }}</button>
+            <button type="button" class="sbe-button" data-action="refresh-probe">{{ t("diagnostics.refresh_probe_run") }}</button>
+        </p>
+        <dl class="sbe-facts" data-slot="online-probe-result" hidden></dl>
+        <p class="sbe-muted" data-slot="refresh-probe-result"></p>
+    </section>
+
+    <div class="sbe-error-slot" hidden>
+        <div class="sbe-flash sbe-flash--warn" role="alert" data-fact="error"></div>
+    </div>
+</div>
+{% endblock %}
+
+{# No script tag here on purpose: ext-loader.js in the layout imports the client
+   module of every extension enabled for this shop, and calls its init(). The
+   page only has to provide the root element that init() looks for. #}

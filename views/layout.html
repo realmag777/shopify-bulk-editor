@@ -1,0 +1,60 @@
+{# Origin: sbe-reference/new-wolf-site/views/pages/_wrapper.html + partials/header.html,
+   footer.html (ADAPT).
+
+   The donor's shape is kept - head partial, page body, scripts at the end, all
+   assembled from partials - and everything a public site needed is gone: SEO,
+   analytics, reviews, payment buttons, the language switcher (SOURCES 3.2).
+
+   Pages extend this template and fill the `content` block. #}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+{% include "partials/head.html" %}
+    </head>
+    <body class="sbe-body{% if pageClass %} {{ pageClass }}{% endif %}">
+
+{% include "partials/nav.html" %}
+
+        {# The running operations of the shop, on every page, stuck to the top  #}
+        {# (D-097, D-098): what runs, what waits, who started it. Drawn by      #}
+        {# /app/operations.js from the server's state; hidden while there is    #}
+        {# nothing to show.                                                     #}
+        <div id="sbe-operations-bar" class="sbe-opbar" hidden></div>
+
+        {# The shop's points, on every page (stage 7, step 5; D-124 item 5): red #}
+        {# when few are left, a warning when Shopify paused the subscription,  #}
+        {# with the way to the page of plans. Drawn by /app/points.js; hidden  #}
+        {# otherwise.                                                          #}
+        <div id="sbe-points-banner" class="sbe-points-banner" hidden></div>
+
+        <main class="sbe-main">
+{% include "partials/flash.html" %}
+{% block content %}{% endblock %}
+        </main>
+
+        {# The sidebar of the UI library (public/ui/lib/sidebar.js) marks this
+           element active while it is open and fails without it. In the plugin
+           it sat in views/options.php; the plugin gave it no styles, and
+           neither does this app (I-072, I-073). #}
+        <div class="transparent-window"></div>
+
+        {# Everything the client needs, in one place, before any module runs.
+           lang replaces the plugin's botoscope_lang object (SOURCES 2.1);
+           extensions lists the extensions whose UI modules ext-loader.js should
+           import. #}
+        <script>
+            window.SBE = {{ clientState | json | safe }};
+        </script>
+
+        <script type="module" src="/app/api.js"></script>
+        {# Imports the client module of every extension enabled for this shop and
+           calls its init(). A module that does not belong on this page returns
+           immediately, so every page can load every enabled extension. #}
+        <script type="module" src="/app/ext-loader.js"></script>
+        <script type="module" src="/app/operations.js"></script>
+        <script type="module" src="/app/points.js"></script>
+        {# The menu without what the person may not use (stage 6, step 4). #}
+        <script type="module" src="/app/nav.js"></script>
+{% block scripts %}{% endblock %}
+    </body>
+</html>

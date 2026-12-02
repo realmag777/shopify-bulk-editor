@@ -1,0 +1,104 @@
+name: sbe
+
+services:
+
+  # ─── MariaDB: central database + one database per shop ──────────────────────
+  # MARIADB_DATABASE/MARIADB_USER make the entrypoint create sbe_core and the
+  # application user with rights on sbe_core only. The wildcard grant on
+  # `sbe\_t\_%` is added by docker/mariadb/init/001-grants.sql, which the
+  # entrypoint runs afterwards (DECISIONS D-022).
+  mariadb:
+    image: mariadb:12.3
+    container_name: sbe-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?set MARIADB_ROOT_PASSWORD in .env}
+      MARIADB_DATABASE: ${DB_CORE_NAME:-sbe_core}
+      MARIADB_USER: ${DB_USER:-sbe_app}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    # Bound to the loopback only: on a VPS the database is never reachable
+    # from the internet (the open edition, D-129).
+    ports:
+      - "127.0.0.1:3320:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./docker/mariadb/my.cnf:/etc/mysql/conf.d/sbe.cnf:ro
+      - ./docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ─── Redis: BullMQ queues, locks, cache ─────────────────────────────────────
+  # noeviction is mandatory for BullMQ: evicting a queue key silently breaks
+  # correctness. AOF with fsync every second is the documented recommendation
+  # (DECISIONS S-13).
+  redis:
+    image: redis:8-alpine
+    container_name: sbe-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --maxmemory-policy noeviction
+      --appendonly yes
+      --appendfsync everysec
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  # ─── Application, profile "full" ────────────────────────────────────────────
+  # Not used in day-to-day development: in dev the web process runs on the
+  # Windows host under Shopify CLI, and the worker runs there too (D-012).
+  # This profile is for staging/prod and for running the test suite on Linux.
+  # Start with: docker compose --profile full up -d
+  web:
+    profiles: ["full"]
+    build: .
+    container_name: sbe-web
+    restart: unless-stopped
+    command: ["node", "src/server.js"]
+    env_file: .env
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    ports:
+      - "127.0.0.1:8150:8150"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    profiles: ["full"]
+    build: .
+    container_name: sbe-worker
+    restart: unless-stopped
+    command: ["node", "src/worker.js"]
+    env_file: .env
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  mariadb_data:
+    name: sbe_mariadb_data
+  redis_data:
+    name: sbe_redis_data

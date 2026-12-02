@@ -1,0 +1,7 @@
+{# Server-rendered notice. Anything raised while the page is open goes through #}
+{# the growl-style message() helper on the client instead.                     #}
+{% if flash %}
+<div class="sbe-flash sbe-flash--{{ flash.kind | default('info') }}" role="status">
+    {{ flash.text }}
+</div>
+{% endif %}

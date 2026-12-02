@@ -1,0 +1,26 @@
+{# Navigation inside the Shopify admin.                                        #}
+{#                                                                             #}
+{# The <ui-nav-menu> element is App Bridge's: Shopify lifts these links into   #}
+{# the admin's own left-hand menu rather than rendering them here. The first   #}
+{# link must point at the app root and carries rel="home".                     #}
+{#                                                                             #}
+{# Items come from the nav.items filter, so an extension adds a page by        #}
+{# returning one more entry instead of editing this file                       #}
+{# (ARCHITECTURE, section 10).                                                 #}
+{#                                                                             #}
+{# data-tool - the tool the page needs: /app/nav.js takes the entry away from  #}
+{# a person who may not use it (stage 6, step 4). The server checks anyway.    #}
+<ui-nav-menu>
+    <a href="/app" rel="home">{{ appName }}</a>
+    {% for item in navItems %}
+    <a href="{{ item.path }}"{% if item.tool %} data-tool="{{ item.tool }}"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+</ui-nav-menu>
+
+{# A plain in-page nav as well: it is what the tabs script drives, and it is   #}
+{# what a developer sees when the page is opened outside the admin.            #}
+<nav class="sbe-nav">
+    {% for item in navItems %}
+    <a href="{{ item.path }}" class="{{ 'tab-current' if item.path == activePath else '' }}"{% if item.tool %} data-tool="{{ item.tool }}"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+</nav>

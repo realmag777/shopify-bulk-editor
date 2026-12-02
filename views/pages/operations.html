@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{# Stage 5, step 3: the history of the shop's operations (D-097 item 5).
+
+   A shell, as the products page is and for the same reason: a document request
+   carries no Authorization header. The rows come from /api/operations, asked
+   by /app/operations.js - loaded on every page by the layout - with the ID
+   token App Bridge hands it. #}
+
+{% block content %}
+<h1 class="sbe-title">{{ t("operations.title") }}</h1>
+
+<div id="sbe-operations" data-state="loading">
+    <p class="sbe-loading">{{ t("common.loading") }}…</p>
+</div>
+{% endblock %}

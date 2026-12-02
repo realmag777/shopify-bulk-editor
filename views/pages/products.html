@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{# Stage 2: the product table.
+
+   The page is a shell, like home.html and for the same reason: a document
+   request carries no Authorization header, so it cannot say which shop is
+   asking. The rows come from /api/products, fetched by the page's module with
+   the ID token App Bridge hands it, and are drawn by the UI library of the
+   plugin (public/ui). The library's stylesheets come in through extraStyles
+   (src/http/routes/pages.js). #}
+
+{% block content %}
+<h1 class="sbe-title">{{ t("products.title") }}</h1>
+
+<div id="sbe-products" data-state="loading">
+    <p class="sbe-loading">{{ t("common.loading") }}…</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/app/products.js"></script>
+{% endblock %}

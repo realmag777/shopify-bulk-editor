@@ -1,0 +1,104 @@
+/* The inbox (stage 8, step 2): what the tools and the platform tell the
+   shop's staff. The page's own blue buttons are operations.css's, on every
+   page. */
+
+#sbe-inbox {
+    max-width: 960px;
+}
+
+.sbe-inbox-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+}
+
+.sbe-inbox-tab.sbe-active {
+    background: #2f71b1;
+    color: #fff;
+}
+
+.sbe-inbox-status {
+    color: #d72c0d;
+}
+
+.sbe-inbox-status[hidden] {
+    display: none;
+}
+
+.sbe-inbox-event {
+    margin: 0 0 10px;
+    padding: 10px 14px;
+    border: 1px solid #e1e3e5;
+    border-left-width: 4px;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.sbe-inbox-info {
+    border-left-color: #2c6ecb;
+}
+
+.sbe-inbox-warning {
+    border-left-color: #e0b252;
+    background: #fffbf3;
+}
+
+.sbe-inbox-critical {
+    border-left-color: #d72c0d;
+    background: #fff4f4;
+}
+
+.sbe-inbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    color: #6d7175;
+    font-size: 13px;
+}
+
+.sbe-inbox-severity {
+    font-weight: 600;
+}
+
+.sbe-inbox-text {
+    margin: 6px 0;
+}
+
+/* A check's first products (stage 8, step 3). */
+.sbe-inbox-products {
+    margin: 0 0 6px;
+    padding-left: 20px;
+}
+
+.sbe-inbox-products li {
+    overflow-wrap: anywhere;
+}
+
+.sbe-inbox-more {
+    color: #6d7175;
+    list-style: none;
+}
+
+.sbe-inbox-state {
+    margin: 0 0 6px;
+    color: #6d7175;
+    font-size: 13px;
+}
+
+.sbe-inbox-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sbe-inbox-empty {
+    color: #6d7175;
+}
+
+.sbe-inbox-pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}

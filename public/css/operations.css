@@ -1,0 +1,578 @@
+/* The running operations (stage 5, step 3; D-097): the bar at the top of every
+   page, the panel of an operation's details, the history page. Loaded on every
+   page, after the page's own stylesheets (src/http/routes/pages.js,
+   OPERATION_STYLES), without the UI library's base.css (I-077). The buttons of
+   the app live here for the same reason: every page has them now. */
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+
+/* The actions a person is here for, in the page's blue. */
+.sbe-primary {
+    background: #2f71b1;
+    border: 1px solid #2f71b1;
+    border-radius: 4px;
+    color: #fff;
+    padding: 6px 14px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sbe-primary:hover {
+    background: #245b91;
+}
+
+.sbe-primary:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* The buttons beside them - the same blue, outlined. */
+.sbe-secondary {
+    background: #fff;
+    border: 1px solid #2f71b1;
+    border-radius: 4px;
+    color: #2f71b1;
+    padding: 5px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sbe-secondary:hover {
+    background: #e8f4fb;
+}
+
+.sbe-secondary:disabled {
+    border-color: #b8c7d6;
+    color: #b8c7d6;
+    background: #fff;
+    cursor: default;
+}
+
+/* A tab shown, a filter chosen: filled. */
+.sbe-secondary.sbe-active {
+    background: #2f71b1;
+    color: #fff;
+}
+
+/* ─── The bar ─────────────────────────────────────────────────────────────── */
+
+/* Stuck to the top of the frame: the page and its table scroll under it. */
+.sbe-opbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #fff;
+    border-bottom: 1px solid #d5dee8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.sbe-opbar[hidden] {
+    display: none;
+}
+
+/* What the shop may still spend (stage 7, step 5), under the operations. */
+.sbe-opbar-points {
+    color: #6d7175;
+    font-size: 13px;
+    text-align: right;
+}
+
+.sbe-opbar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 12px;
+    border: 1px solid #2f71b1;
+    border-left-width: 4px;
+    border-radius: 6px;
+    background: #f3f8fd;
+}
+
+.sbe-opbar-queued {
+    border-color: #8fa6bd;
+    background: #fafbfc;
+}
+
+.sbe-opbar-cancelled {
+    border-color: #b3261e;
+    background: #fdf3f2;
+}
+
+.sbe-opbar-done {
+    border-color: #1e6b3a;
+    background: #f1f8f3;
+}
+
+.sbe-opbar-done_with_errors {
+    border-color: #c26a00;
+    background: #fff8ec;
+}
+
+.sbe-opbar-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+}
+
+.sbe-opbar-status {
+    font-weight: 700;
+    color: #1f4e79;
+    white-space: nowrap;
+}
+
+.sbe-opbar-cancelled .sbe-opbar-status {
+    color: #b3261e;
+}
+
+.sbe-opbar-done .sbe-opbar-status {
+    color: #1e6b3a;
+}
+
+.sbe-opbar-done_with_errors .sbe-opbar-status {
+    color: #9a5300;
+}
+
+/* An operation with discrepancies holds the queue (stage 5, step 5; D-071
+   item 5): the colour of a warning, as a finished one with discrepancies. */
+.sbe-opbar-held {
+    border-color: #c26a00;
+    background: #fff8ec;
+}
+
+.sbe-opbar-held .sbe-opbar-status {
+    color: #9a5300;
+}
+
+/* The number of an operation holding the queue: the one a waiting operation
+   names (D-110). */
+.sbe-opbar-number {
+    color: #202223;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sbe-opbar-what {
+    color: #202223;
+    overflow-wrap: anywhere;
+}
+
+/* Who started it: every staff member sees the bar (D-098 item 3). */
+.sbe-opbar-who {
+    color: #5b6b7b;
+    font-size: 13px;
+}
+
+/* The stripe that fills as the products are settled. */
+.sbe-opbar-stripe {
+    height: 8px;
+    border-radius: 4px;
+    background: #dde6ef;
+    overflow: hidden;
+}
+
+.sbe-opbar-fill {
+    height: 100%;
+    background: #2f71b1;
+    transition: width 0.6s ease;
+}
+
+.sbe-opbar-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+}
+
+.sbe-opbar-progress {
+    color: #3d4a57;
+}
+
+.sbe-opbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* "Stop the operation?" - asked in the bar itself, no dialog of the browser. */
+.sbe-opbar-ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed #b8c7d6;
+    color: #7a1f19;
+}
+
+/* ─── Panels ──────────────────────────────────────────────────────────────── */
+
+/* The close button inside the panel, at the top right. The donor hung it half
+   outside the panel's left edge, over the page - over the search field in a
+   narrow admin frame (D-097), over the bar on the page of the history (29.09,
+   N6): this file, loaded on every page, not the products page's own. */
+.botoscope-static-sidebar .botoscope-sidebar-close {
+    left: auto;
+    right: 12px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+}
+
+.botoscope-static-sidebar .botoscope-sidebar-close a {
+    left: 0;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    transform: none;
+}
+
+.botoscope-static-sidebar .botoscope-sidebar-close a:before {
+    font-size: 22px;
+    line-height: 34px;
+}
+
+/* ─── The details ─────────────────────────────────────────────────────────── */
+
+.sbe-opdetails {
+    padding-bottom: 16px;
+}
+
+.sbe-opdetails-summary p {
+    margin: 0 0 6px;
+}
+
+.sbe-opdetails-what {
+    font-weight: 600;
+}
+
+.sbe-opdetails-summary .sbe-opbar-stripe {
+    margin: 4px 0 8px;
+}
+
+.sbe-opdetails-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 8px;
+}
+
+/* An operation older than the journal's term has no list to filter (D-107). */
+.sbe-opdetails-tabs[hidden] {
+    display: none;
+}
+
+.sbe-opdetails-table,
+.sbe-ophistory-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sbe-opdetails-table th,
+.sbe-opdetails-table td,
+.sbe-ophistory-table th,
+.sbe-ophistory-table td {
+    border-bottom: 1px solid #e3edf4;
+    padding: 5px 6px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.sbe-opdetails-table th,
+.sbe-ophistory-table th,
+.sbe-op-value {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.sbe-opdetails-table .sbe-op-value {
+    text-align: right;
+}
+
+.sbe-op-item-conflict td,
+.sbe-op-item-failed td {
+    color: #b3261e;
+}
+
+.sbe-op-item-cancelled td,
+.sbe-op-item-replaced td,
+.sbe-op-item-waiting td {
+    color: #5b6b7b;
+}
+
+.sbe-opdetails-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.sbe-opdetails-empty,
+.sbe-opdetails-status {
+    color: #5b6b7b;
+    margin: 8px 0 0;
+}
+
+/* Above the report of the discrepancies: who changed them is not known. */
+.sbe-opdetails-note {
+    color: #5b6b7b;
+    margin: 0 0 8px;
+}
+
+/* ─── The history ─────────────────────────────────────────────────────────── */
+
+.sbe-page-operations .sbe-main {
+    max-width: none;
+    padding: 16px 12px 32px;
+}
+
+.sbe-ophistory-table tr:hover td {
+    background: #f6f9fc;
+}
+
+/* The preview of an operation and its confirmation (public/app/operation-preview.js):
+   the bulk edit's panel and the rollback's, which opens from the bar on any page
+   (stage 5, step 6) - so here, not in products.css with the bulk edit's form. */
+.sbe-bulk {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    /* Room at the bottom: the admin's Sidekick bar floats over the last ~60 px
+       of the frame, and the panel's last line - a confirmation, "waiting for
+       the background work" - must scroll clear of it (F-6, 28.10). */
+    padding: 12px 16px 88px;
+}
+
+.sbe-bulk-scope {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid #d6e4ee;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+/* The table's filters, said under the choice of products (R-213 e). */
+.sbe-bulk-filters {
+    margin: 0;
+    color: var(--sbe-muted);
+    font-size: 13px;
+}
+
+.sbe-bulk-field,
+.sbe-bulk-rounding {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sbe-bulk-field > span {
+    min-width: 120px;
+}
+
+.sbe-bulk-params {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sbe-bulk-totals {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.sbe-bulk-change {
+    font-weight: 600;
+}
+
+.sbe-bulk-invalid,
+.sbe-bulk-table tr.sbe-bulk-invalid td {
+    color: #b3261e;
+}
+
+.sbe-bulk-reason {
+    color: #5b6b7b;
+    list-style: circle;
+    margin-left: 12px;
+}
+
+.sbe-bulk-confirm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sbe-bulk-confirm p {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+/* The warning before an operation (stage 5, step 5; D-071 item 6). */
+.sbe-bulk-warning {
+    flex-basis: 100%;
+    padding: 8px 10px;
+    border-left: 4px solid #c26a00;
+    border-radius: 4px;
+    background: #fff8ec;
+    color: #4a3200;
+}
+
+.sbe-bulk-warning p + p {
+    margin-top: 4px;
+}
+
+.sbe-bulk-tabs,
+.sbe-bulk-pager {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sbe-bulk-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sbe-bulk-table th,
+.sbe-bulk-table td {
+    border-bottom: 1px solid #e3edf4;
+    padding: 4px 6px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* A heading or an amount is never broken inside a word: "Becom-es" and
+   "155.00|00" read as something else. */
+.sbe-bulk-table th,
+.sbe-bulk-table td.sbe-bulk-value {
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+.sbe-bulk-table .sbe-bulk-value {
+    text-align: right;
+}
+
+/* A text value - tags, a title, a vendor - wraps at its spaces and reads from
+   the left (stage 9: a list of tags kept on one line squeezed the product's
+   name into letters). An amount stays as above. */
+.sbe-bulk-table td.sbe-bulk-value.sbe-value-text,
+.sbe-opdetails-table td.sbe-op-value.sbe-value-text {
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    min-width: 10em;
+}
+
+/* The item's status - "Written", "Skipped: changed in Shopify" - never
+   broken inside a word ("Writte|n" next to wrapping tags at 1333, 28.10),
+   but wrapped at its spaces: a long one must not squeeze the names (R-223). */
+.sbe-opdetails-table:not(.sbe-opdetails-report) td:last-child {
+    overflow-wrap: normal;
+}
+
+/* Its heading reads from the left too, above the values. */
+.sbe-bulk-table th.sbe-value-text,
+.sbe-opdetails-table th.sbe-value-text {
+    text-align: left;
+}
+
+.sbe-bulk-table tr.sbe-bulk-same td {
+    color: #5b6b7b;
+}
+
+/* The tab shown is filled. */
+.sbe-bulk-tab.sbe-active {
+    background: #2f71b1;
+    color: #fff;
+}
+
+.sbe-bulk-tabs {
+    flex-wrap: wrap;
+    margin: 14px 0 8px;
+}
+
+.sbe-bulk-pager {
+    margin-top: 8px;
+}
+
+/* What a button of the panel just did, under the button: a notification of the
+   page would be drawn over the panel's rows (D-097). */
+.sbe-bulk-status {
+    flex-basis: 100%;
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+.sbe-bulk-status[hidden] {
+    display: none;
+}
+
+.sbe-bulk-status-error {
+    color: #b3261e;
+}
+
+.sbe-bulk-status-ok {
+    color: #1e6b3a;
+}
+
+/* The close button of a panel sits inside it, at the top right - operations.css,
+   which every page loads (29.09, N6). */
+
+/* The confirmation comes after the rows, set apart. */
+.sbe-bulk-confirm {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e3edf4;
+}
+
+/* A rollback's preview (stage 5, step 6; D-127): what was started, the notes
+   above the totals. */
+.sbe-rollback-what {
+    margin: 0;
+    font-weight: 600;
+}
+
+.sbe-bulk-note {
+    margin: 0;
+    color: #3d4b59;
+}
+
+/* The details: the operation a rollback rolls back. The history: its buttons
+   side by side. */
+.sbe-opdetails-source {
+    margin: 4px 0;
+}
+
+.sbe-ophistory-actions {
+    white-space: nowrap;
+}
+
+.sbe-ophistory-actions .botoscope-btn + .botoscope-btn {
+    margin-left: 6px;
+}
+
+/* An operation older than the journal's term (D-107): why it has no rollback,
+   in words, under its "Open". The words wrap; the buttons keep their line. */
+.sbe-ophistory-purged {
+    display: block;
+    max-width: 260px;
+    margin-top: 4px;
+    color: #5b6b7b;
+    font-size: 12px;
+    white-space: normal;
+}
+
+.sbe-opdetails-purged {
+    color: #5b6b7b;
+}

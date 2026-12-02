@@ -1,0 +1,12 @@
+# HTTPS in front of the web process (docker-compose.prod.yml).
+#
+# APP_DOMAIN comes from .env. Caddy gets a Let's Encrypt certificate for it on
+# the first request and renews it by itself; nothing to configure here.
+# Shopify loads the app in an iframe of the admin: the app sets its own
+# Content-Security-Policy frame-ancestors (src/http/middleware/csp.js), so the
+# proxy adds no headers of its own.
+
+{$APP_DOMAIN} {
+	encode gzip
+	reverse_proxy web:8150
+}

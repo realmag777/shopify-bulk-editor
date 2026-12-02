@@ -1,0 +1,111 @@
+{
+  "admin_graphql_api_id": "gid://shopify/Product/8297856106565",
+  "body_html": "<p>test <strong>content </strong>is here</p>",
+  "created_at": "2026-09-22T16:06:00-04:00",
+  "handle": "hello-world-2026",
+  "id": 8297856106565,
+  "product_type": "",
+  "published_at": "2026-09-22T16:06:01-04:00",
+  "template_suffix": "",
+  "title": "HELLO WORLD 2026",
+  "updated_at": "2026-09-22T16:06:01-04:00",
+  "vendor": "Bulk Editor",
+  "status": "active",
+  "published_scope": "global",
+  "tags": "",
+  "variants": [
+    {
+      "admin_graphql_api_id": "gid://shopify/ProductVariant/45823825936453",
+      "barcode": null,
+      "compare_at_price": null,
+      "created_at": "2026-09-22T16:06:00-04:00",
+      "id": 45823825936453,
+      "inventory_policy": "deny",
+      "position": 1,
+      "price": "300.00",
+      "product_id": 8297856106565,
+      "sku": null,
+      "taxable": true,
+      "title": "Default Title",
+      "updated_at": "2026-09-22T16:06:00-04:00",
+      "option1": "Default Title",
+      "option2": null,
+      "option3": null,
+      "image_id": null,
+      "inventory_item_id": 47874013036613,
+      "inventory_quantity": 0,
+      "old_inventory_quantity": 0
+    }
+  ],
+  "options": [
+    {
+      "name": "Title",
+      "id": 10556489367621,
+      "product_id": 8297856106565,
+      "position": 1,
+      "values": [
+        "Default Title"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": 41657093521477,
+      "product_id": 8297856106565,
+      "position": 1,
+      "created_at": "2026-09-22T16:05:32-04:00",
+      "updated_at": "2026-09-22T16:06:01-04:00",
+      "alt": null,
+      "width": 3456,
+      "height": 2061,
+      "src": "https://cdn.shopify.com/s/files/1/0763/5497/7861/files/1.png?v=1790107534",
+      "variant_ids": [],
+      "admin_graphql_api_id": "gid://shopify/ProductImage/41657093521477"
+    }
+  ],
+  "image": {
+    "id": 41657093521477,
+    "product_id": 8297856106565,
+    "position": 1,
+    "created_at": "2026-09-22T16:05:32-04:00",
+    "updated_at": "2026-09-22T16:06:01-04:00",
+    "alt": null,
+    "width": 3456,
+    "height": 2061,
+    "src": "https://cdn.shopify.com/s/files/1/0763/5497/7861/files/1.png?v=1790107534",
+    "variant_ids": [],
+    "admin_graphql_api_id": "gid://shopify/ProductImage/41657093521477"
+  },
+  "media": [
+    {
+      "id": 32986409304133,
+      "product_id": 8297856106565,
+      "position": 1,
+      "created_at": "2026-09-22T16:05:32-04:00",
+      "updated_at": "2026-09-22T16:06:01-04:00",
+      "alt": null,
+      "status": "READY",
+      "media_content_type": "IMAGE",
+      "preview_image": {
+        "width": 3456,
+        "height": 2061,
+        "src": "https://cdn.shopify.com/s/files/1/0763/5497/7861/files/1.png?v=1790107534",
+        "status": "READY"
+      },
+      "variant_ids": [],
+      "admin_graphql_api_id": "gid://shopify/MediaImage/32986409304133"
+    }
+  ],
+  "variant_gids": [
+    {
+      "admin_graphql_api_id": "gid://shopify/ProductVariant/45823825936453",
+      "updated_at": "2026-09-22T20:06:00.000Z"
+    }
+  ],
+  "has_variants_that_requires_components": false,
+  "category": {
+    "admin_graphql_api_id": "gid://shopify/TaxonomyCategory/bt-3-4",
+    "name": "Pacifier Wipes",
+    "full_name": "Baby & Toddler > Baby Health > Pacifier Wipes"
+  }
+}

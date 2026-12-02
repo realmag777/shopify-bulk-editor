@@ -1,0 +1,39 @@
+{
+  "name": "sbe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free, open-source, self-hosted bulk product editor for Shopify",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/realmag777/shopify-bulk-editor.git"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "nodemon --watch src --watch views --watch ext --watch languages src/server.js",
+    "start": "node src/server.js",
+    "worker": "node src/worker.js",
+    "worker:dev": "nodemon --watch src --watch ext --watch languages src/worker.js",
+    "migrate": "node src/core/db/migrate.js",
+    "test": "node --test --test-global-setup=tests/helpers/global-setup.js tests/"
+  },
+  "dependencies": {
+    "@shopify/shopify-api": "^15.0.0",
+    "bullmq": "^6.3.8",
+    "chalk": "^6.0.0",
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.3",
+    "express": "^5.2.1",
+    "ioredis": "^6.0.0",
+    "knex": "^3.3.0",
+    "mysql2": "^3.24.4",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "playwright": "1.63.0"
+  }
+}

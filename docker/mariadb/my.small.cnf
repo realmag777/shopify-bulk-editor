@@ -1,0 +1,41 @@
+## SBE - MariaDB settings, SMALL SERVER profile (the open edition, D-129).
+##
+## For one VPS that runs everything - MariaDB, Redis, the web process and the
+## worker - with 2 GB of RAM. Used by docker-compose.prod.yml in place of
+## my.cnf, which is the development profile for a 16 GB laptop.
+##
+## With 4 GB or more, raise innodb_buffer_pool_size to about a quarter of RAM.
+
+[mysqld]
+
+character-set-server            = utf8mb4
+collation-server                = utf8mb4_unicode_ci
+default-storage-engine          = InnoDB
+
+# One file per table: databases are created and dropped per shop.
+innodb_file_per_table           = 1
+
+# The main memory knob. 256M keeps MariaDB near 400 MB in all.
+innodb_buffer_pool_size         = 256M
+
+# Full durability: every commit is on disk.
+innodb_flush_log_at_trx_commit  = 1
+innodb_log_file_size            = 128M
+
+# A handful of shops, not thousands.
+innodb_open_files               = 2000
+open_files_limit                = 4000
+table_open_cache                = 1000
+table_definition_cache          = 1000
+
+# Web and worker, each with a pool of DB_POOL_MAX (20 by default), plus headroom.
+max_connections                 = 100
+
+# Saves about 100 MB of RAM; nothing here reads it.
+performance_schema              = OFF
+
+wait_timeout                    = 28800
+interactive_timeout             = 28800
+
+slow_query_log                  = 1
+long_query_time                 = 1

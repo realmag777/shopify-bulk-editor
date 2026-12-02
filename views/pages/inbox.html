@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{# Stage 8, step 2: the inbox - what the tools and the platform tell the
+   shop's staff (docs/mintwort-platform-foundations.md, §5).
+
+   A shell, as the other pages: a document request carries no Authorization
+   header. The events come from /api/events, asked by /app/inbox.js with the
+   ID token App Bridge hands it. #}
+
+{% block content %}
+<h1 class="sbe-title">{{ t("inbox.title") }}</h1>
+
+<div id="sbe-inbox" data-state="loading">
+    <p class="sbe-loading">{{ t("common.loading") }}…</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/app/inbox.js"></script>
+{% endblock %}

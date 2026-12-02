@@ -1,0 +1,4 @@
+# Captured payloads are kept byte for byte: a fixture that claims to be what
+# Shopify sent must not be rewritten by line-ending normalisation.
+tests/fixtures/*.jsonl -text
+tests/fixtures/*.json -text

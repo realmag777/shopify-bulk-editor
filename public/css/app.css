@@ -1,0 +1,466 @@
+/*
+ * Stage 0 styling only.
+ *
+ * The real interface arrives at stage 2 with the UI library from the Botoscope
+ * plugin - table, sidebar, popup, notifications, the blue theme - transferred
+ * under SOURCES section 2. Nothing here should grow into a second design
+ * system in the meantime; this is the minimum that makes the installation
+ * status page readable.
+ *
+ * Bootstrap is deliberately absent: the plugin uses a handful of its classes
+ * and those few rules get written out by hand instead (SOURCES 2.3).
+ */
+
+:root {
+    --sbe-bg: #ffffff;
+    --sbe-fg: #202223;
+    --sbe-muted: #6d7175;
+    --sbe-border: #e1e3e5;
+    --sbe-accent: #2c6ecb;
+    --sbe-warn-bg: #fff5ea;
+    --sbe-warn-border: #e0b252;
+    --sbe-ok: #007f5f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.sbe-body {
+    margin: 0;
+    padding: 0;
+    background: var(--sbe-bg);
+    color: var(--sbe-fg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.sbe-main {
+    max-width: 880px;
+    /* 16px side gutter so the page is usable at phone width, which the stage 2
+       table must also be (PLAN, stage 2). */
+    padding: 24px 16px 48px;
+    margin: 0 auto;
+}
+
+.sbe-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--sbe-border);
+}
+
+.sbe-nav a {
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: var(--sbe-muted);
+    text-decoration: none;
+}
+
+.sbe-nav a:hover {
+    background: #f6f6f7;
+    color: var(--sbe-fg);
+}
+
+/* How many events are open, beside the inbox's entry (stage 8, step 2). */
+.sbe-nav-count {
+    display: inline-block;
+    min-width: 18px;
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #d72c0d;
+    color: #fff;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* The tools nobody but the owner has yet (stage 8, step 2; R-153). */
+.sbe-access-unshared {
+    padding: 8px 12px;
+    background: var(--sbe-warn-bg);
+    border-left: 4px solid var(--sbe-warn-border);
+    border-radius: 4px;
+}
+
+.sbe-access-unshared[hidden] {
+    display: none;
+}
+
+/* The server has a newer client than the page (stage 9, step 6;
+   noteClientVersion in public/app/api.js): over everything, at the top. */
+.sbe-update-plate {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--sbe-warn-bg);
+    border-bottom: 2px solid var(--sbe-warn-border);
+}
+
+/* A tool leaving the lab, or retiring (stage 8, step 4; labNotice in
+   public/app/api.js): on Access and on an extension's own page. */
+.sbe-lab-notice {
+    margin: 6px 0 0;
+    padding: 8px 12px;
+    background: var(--sbe-warn-bg);
+    border-left: 4px solid var(--sbe-warn-border);
+    border-radius: 4px;
+    flex-basis: 100%;
+}
+
+.sbe-lab-notice p {
+    margin: 0;
+}
+
+.sbe-lab-notice .sbe-lab-notice-when {
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* Class name kept from the plugin's tab markup so the stage 2 styles land
+   without edits (SOURCES 2.2). */
+.sbe-nav a.tab-current {
+    background: var(--sbe-accent);
+    color: #fff;
+}
+
+.sbe-title {
+    margin: 0 0 24px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Home: what Mintwort does and the first three steps (stage 9, step 5). */
+.sbe-intro {
+    max-width: 760px;
+    margin: 0 0 28px;
+}
+
+.sbe-intro-lead {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.sbe-intro-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sbe-first-steps {
+    margin: 0 0 16px;
+    padding-left: 22px;
+    line-height: 1.5;
+}
+
+.sbe-first-steps li {
+    margin-bottom: 10px;
+}
+
+.sbe-first-steps strong {
+    display: block;
+}
+
+.sbe-first-steps a {
+    margin-left: 6px;
+    white-space: nowrap;
+}
+
+.sbe-intro-points {
+    margin: 0;
+    color: var(--sbe-muted);
+}
+
+/* An empty product list says why. */
+.sbe-products-empty {
+    margin: 4px 0 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--sbe-border);
+    border-radius: 4px;
+    background: #f6f6f7;
+}
+
+.sbe-products-empty[hidden] {
+    display: none;
+}
+
+.sbe-facts {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 8px 16px;
+    margin: 0 0 24px;
+}
+
+.sbe-facts dt {
+    color: var(--sbe-muted);
+}
+
+.sbe-facts dd {
+    margin: 0;
+    word-break: break-all;
+}
+
+.sbe-facts code {
+    padding: 1px 6px;
+    border: 1px solid var(--sbe-border);
+    border-radius: 3px;
+    background: #f6f6f7;
+    font-size: 13px;
+}
+
+.sbe-subtitle {
+    margin: 32px 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Plain tables for the diagnostics page. The real table - sortable, editable,
+   with a sidebar - arrives at stage 2 from the Botoscope plugin; this is not a
+   first draft of it and should not grow into one. */
+.sbe-table {
+    width: 100%;
+    margin: 0 0 8px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.sbe-table th,
+.sbe-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--sbe-border);
+    text-align: left;
+}
+
+.sbe-table th {
+    color: var(--sbe-muted);
+    font-weight: 500;
+}
+
+.sbe-flash {
+    padding: 12px 16px;
+    margin: 0 0 20px;
+    border: 1px solid var(--sbe-border);
+    border-left-width: 4px;
+    border-radius: 4px;
+}
+
+.sbe-flash--warn {
+    background: var(--sbe-warn-bg);
+    border-left-color: var(--sbe-warn-border);
+}
+
+.sbe-ok {
+    color: var(--sbe-ok);
+    font-weight: 500;
+}
+
+/* Stage 1, step 9 - the diagnostics page's sync controls. Same restraint as
+   above: the plugin's buttons and notifications replace these at stage 2. */
+
+/* A calm notice (D-046): informs, does not alarm - no red, no orange. */
+.sbe-flash--info {
+    background: #f4f8fd;
+    border-left-color: var(--sbe-accent);
+}
+
+/* The one red thing on the page: a mandatory privacy webhook that failed, i.e.
+   a legal request not carried out (D-052). Red is kept for this so that it
+   still means something when it appears. */
+.sbe-flash--danger {
+    background: #fff4f4;
+    border-color: #e0b3b2;
+    border-left-color: #d72c0d;
+}
+
+/* ─── The shop's points (stage 7, step 5; D-124 item5) ─────────────────────── */
+
+/* The banner under the bar, on every page: red when few points are left (the
+   decision of D-124 item5), a warning when Shopify paused the subscription. */
+.sbe-points-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 8px 12px 0;
+    padding: 10px 14px;
+    border: 1px solid var(--sbe-border);
+    border-left-width: 4px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.sbe-points-banner[hidden] {
+    display: none;
+}
+
+.sbe-points-banner--low {
+    background: #fff4f4;
+    border-color: #e0b3b2;
+    border-left-color: #d72c0d;
+}
+
+.sbe-points-banner--frozen {
+    background: var(--sbe-warn-bg);
+    border-left-color: var(--sbe-warn-border);
+}
+
+.sbe-points-banner-text {
+    flex: 1 1 320px;
+}
+
+.sbe-points-card,
+.sbe-points-history-card {
+    max-width: 960px;
+    margin: 0 0 24px;
+    padding: 16px 20px;
+    border: 1px solid var(--sbe-border);
+    border-radius: 6px;
+}
+
+.sbe-points-card[hidden],
+.sbe-points-history-card[hidden] {
+    display: none;
+}
+
+.sbe-points-title {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sbe-points-card p {
+    margin: 0 0 6px;
+}
+
+.sbe-points-available {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.sbe-points-allotted,
+.sbe-points-reserved,
+.sbe-points-checked {
+    color: var(--sbe-muted);
+}
+
+.sbe-points-card .sbe-points-plans {
+    margin: 6px 0 10px;
+}
+
+.sbe-points-history {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.sbe-points-history th,
+.sbe-points-history td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--sbe-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.sbe-points-history th {
+    color: var(--sbe-muted);
+    font-weight: 500;
+}
+
+.sbe-points-pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Not enough points in a preview (D-124 item5): what is short, and the three
+   ways out. */
+.sbe-points-short {
+    margin: 10px 0;
+    padding: 10px 14px;
+    background: #fff4f4;
+    border: 1px solid #e0b3b2;
+    border-left: 4px solid #d72c0d;
+    border-radius: 4px;
+}
+
+.sbe-points-short ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+/* A tool off the shop's plan (R-63): the button stays, greyed, with why. */
+.sbe-plan-refusal {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    color: var(--sbe-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .sbe-points-history {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+.sbe-button {
+    padding: 6px 14px;
+    border: 1px solid var(--sbe-accent);
+    border-radius: 4px;
+    background: var(--sbe-accent);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sbe-button:disabled {
+    border-color: var(--sbe-border);
+    background: #f6f6f7;
+    color: var(--sbe-muted);
+    cursor: default;
+}
+
+.sbe-muted {
+    margin-left: 12px;
+    color: var(--sbe-muted);
+}
+
+.sbe-toggle {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.sbe-toggle-note {
+    margin: 8px 0 0;
+}
+
+@media (max-width: 600px) {
+    .sbe-facts {
+        grid-template-columns: 1fr;
+        gap: 2px 0;
+    }
+
+    .sbe-facts dd {
+        margin-bottom: 12px;
+    }
+
+    /* Let a wide table scroll rather than squeeze the page sideways. */
+    .sbe-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

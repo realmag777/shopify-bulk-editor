@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{# Stage 6, step 4: who in the shop may use which tool - the tool access.manage.
+
+   A shell, as the other pages: a document request carries no Authorization
+   header. The people and their rights come from /api/access, asked by
+   /app/access.js with the ID token App Bridge hands it. #}
+
+{% block content %}
+<h1 class="sbe-title">{{ t("access.title") }}</h1>
+
+<div id="sbe-access" data-state="loading">
+    <p class="sbe-loading">{{ t("common.loading") }}…</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/app/access.js"></script>
+{% endblock %}

@@ -1,0 +1,50 @@
+# Production on one small server (the open edition, D-129).
+#
+# Used on top of docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile full up -d --build
+#
+# What it changes:
+#   - MariaDB gets the small-server profile (docker/mariadb/my.small.cnf)
+#     instead of the development one, which is sized for a 16 GB laptop;
+#   - the web process gets no port on the host: Caddy reaches it inside the
+#     compose network;
+#   - Caddy terminates HTTPS for APP_DOMAIN, with a certificate from Let's
+#     Encrypt it obtains and renews by itself. Ports 80 and 443 must be open
+#     and the domain's DNS A record must point at this server.
+#
+# `!reset` needs Docker Compose 2.24 or newer.
+
+services:
+  mariadb:
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./docker/mariadb/my.small.cnf:/etc/mysql/conf.d/sbe.cnf:ro
+      - ./docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+
+  web:
+    ports: !reset []
+
+  caddy:
+    profiles: ["full"]
+    image: caddy:2.10-alpine
+    container_name: sbe-caddy
+    restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN in .env - the domain the app is served on, e.g. editor.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  caddy_data:
+    name: sbe_caddy_data
+  caddy_config:
+    name: sbe_caddy_config

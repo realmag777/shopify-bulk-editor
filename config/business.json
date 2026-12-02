@@ -1,0 +1,34 @@
+{
+  "billing": {
+    "enabled": false
+  },
+  "plans": {
+    "default": "free",
+    "handles": {
+      "free": {"points": 500, "tools": "*", "price_note": "$0"},
+      "paid": {"points": 5000, "tools": "*", "price_note": "$17.77/month or $177/year"}
+    }
+  },
+  "trial": {
+    "own_cycle": false,
+    "points": null
+  },
+  "leave_to_free": {
+    "on_paid_end_early": "cut",
+    "on_paid_cycle_end": "cut"
+  },
+  "low_points_warning_percent": 10,
+  "plan_check": {
+    "copy_max_age_minutes": 60,
+    "feed_interval_seconds": 60,
+    "direct_on_cell_edit": false
+  },
+  "overdraft": {
+    "enabled": false,
+    "price_per_1000_points": null,
+    "default_monthly_cap": 0
+  },
+  "lab": {
+    "exit_notice_days": 10
+  }
+}
