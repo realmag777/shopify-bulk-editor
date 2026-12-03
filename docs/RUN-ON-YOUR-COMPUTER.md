@@ -14,6 +14,10 @@ You do not need to understand how any of this works.
 
    > Clone https://github.com/realmag777/shopify-bulk-editor and deploy it on my computer, following docs/RUN-ON-YOUR-COMPUTER.md. Tell me what I need to do myself.
 
+   A shorter way works too: paste the link and write "Deploy this on my computer and tell me everything I need to do." Don't want to type the link? Send Claude Code a photo or a screenshot of it. If Docker Desktop is not installed yet, Claude Code asks you to install it.
+
+   The whole process is shown in the video: <https://www.youtube.com/watch?v=foZuUrhAHEg>.
+
 Claude Code runs every command. You do four things yourself, because they are your accounts and your keys:
 - sign in to Shopify and create the app in the Dev Dashboard. Claude Code tells you exactly what to type;
 - switch on **bulk queries** for the app;

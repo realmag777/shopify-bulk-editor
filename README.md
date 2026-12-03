@@ -4,7 +4,9 @@
 
 You edit your catalogue in a spreadsheet-style table or change thousands of products in one go. Every bulk change is previewed before anything is written. While it runs, you can follow it on every page. When it is done, one click rolls it back.
 
-It runs on your own server: one cheap VPS is enough. There is no subscription, no limit on products or operations, and no data leaves your server except the calls it makes to your own store.
+It runs on your own computer, or on one cheap VPS if you want it online around the clock. There is no subscription, no limit on products or operations, and your catalogue data stays on your machine.
+
+Video walkthrough: [Mintwort: Free Shopify Bulk Editor — Claude Code Sets It Up for You](https://www.youtube.com/watch?v=foZuUrhAHEg).
 
 ![Home](docs/images/01-home.png)
 
