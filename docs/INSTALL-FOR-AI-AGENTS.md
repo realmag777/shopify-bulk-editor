@@ -186,9 +186,8 @@ The person:
 1. Dev Dashboard → the app → **Install app** (the Installs card) → chooses their store → Install → approves "view and edit products".
 2. Opens the app from Shopify admin → Apps. **Home** must say "The app is installed and ready."
 3. The first full sync starts by itself at installation and copies the catalogue into the mirror. Watch it with `$SBE logs -f worker`: "Full sync finished". If it says "Access denied for bulkOperationRunQuery", bulk queries are off (step 4, item 4).
-   - The sync is queued only when a shop becomes active, and production has no full-sync button.
-   - On a fresh install with no data worth keeping, enable bulk queries, then `$SBE down -v && $SBE up -d`, re-run the migration and open the app again. **`-v` deletes the editor's databases.**
-   - Otherwise tell the person; do not wipe data.
+   - Ask the person to enable bulk queries, then to press **Home → Run full sync** in the editor; only the store owner sees that button.
+   - Do not wipe data to retry.
 4. **Products** lists the catalogue.
 
 Your checks on the server:

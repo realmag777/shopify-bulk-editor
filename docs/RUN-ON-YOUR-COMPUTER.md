@@ -63,7 +63,7 @@ In the log, find the line with an address like `https://some-random-words.tryclo
 3. **Create app → Release.**
 4. **Settings → Access requests → Enable bulk queries.**
    - Without it, the editor cannot read your catalogue.
-   - Shopify switches it off again after 31 days without a full catalogue read. If that happens, switch it on again here.
+   - Shopify switches it off again after 31 days without a full catalogue read. If that happens, switch it on again here, then press **Home → Run full sync** in the editor.
 5. In **Settings → Credentials** you see the **Client ID** and the **Client secret**. Keep this page open.
 
 ### 4. Write the settings file

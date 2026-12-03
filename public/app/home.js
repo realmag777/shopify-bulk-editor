@@ -74,7 +74,32 @@ async function load() {
     show(root.querySelector('.sbe-warn-slot'));
   } else if (status.shop.status === 'active') {
     show(root.querySelector('.sbe-ok'));
+    offerFullSync();
   }
 }
 
-load();
+// The owner's full sync (D-131): for whoever may use every tool - the server
+// checks the same. One press queues one sync; pressing while one is queued or
+// running changes nothing, and the answer says so.
+export async function offerFullSync(where = root, {access = toolAccess} = {}) {
+  const block = where.querySelector('.sbe-sync');
+  if (!block) return;
+  const rights = await access();
+  if (!rights || !may(rights, '*')) return;
+  show(block);
+  const button = block.querySelector('[data-action="full-sync"]');
+  const result = block.querySelector('.sbe-sync-result');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const answer = await api.post('/api/system/sync', {});
+      result.textContent = answer.queued ? t('home.sync_queued') : t('home.sync_already');
+    } catch {
+      result.textContent = t('home.sync_failed');
+      button.disabled = false;
+    }
+    show(result);
+  });
+}
+
+if (root) load();

@@ -79,6 +79,13 @@
 
     <p class="sbe-ok" hidden>{{ t("home.ready") }}</p>
 
+    {# The owner's full sync (D-131): shown by /app/home.js to whoever may use every tool. #}
+    <div class="sbe-sync" hidden>
+        <p class="sbe-sync-text">{{ t("home.sync_text") }}</p>
+        <button type="button" class="botoscope-btn sbe-secondary" data-action="full-sync">{{ t("home.sync_button") }}</button>
+        <p class="sbe-sync-result" role="status" hidden></p>
+    </div>
+
     <div class="sbe-error-slot" hidden>
         <div class="sbe-flash sbe-flash--warn" role="alert" data-fact="error"></div>
     </div>

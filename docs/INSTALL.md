@@ -326,7 +326,7 @@ The editor opens inside your Shopify admin, and from now on it is in the admin's
 **First steps in the editor:**
 
 1. **Home** must say "The app is installed and ready."
-2. The first sync starts by itself at installation and copies your catalogue into the editor's mirror. On a store of a few hundred products it takes seconds, on tens of thousands a few minutes. Watch it with `sbe logs -f worker`: it ends with "Full sync finished".
+2. The first sync starts by itself at installation and copies your catalogue into the editor's mirror. On a store of a few hundred products it takes seconds, on tens of thousands a few minutes. Watch it with `sbe logs -f worker`: it ends with "Full sync finished". The store owner can start one again at any time: **Home → Run full sync**.
 3. Open **Products**: your catalogue is there.
 4. Try it on one product first: edit a title in its cell, check it in Shopify's own product page, and change it back.
 5. **Access** decides what your staff may do in the editor. The store owner may do everything. Anybody else has no access until you give it to them there.
@@ -381,7 +381,7 @@ sbe down                      # stops everything; data stays in Docker volumes
 | Cloudflare: "too many redirects" or a certificate error | The record is proxied (orange cloud) | Set it to DNS only (grey cloud) |
 | In Shopify the app page is blank or says it refused to connect | `application_url` in `shopify.app.toml` and `APP_URL` in `.env` differ, or step 10 was not done | Make them the same `https://` address; repeat step 10 |
 | "The app is not installed" / an error about the token on first open | `SHOPIFY_API_KEY` / `SHOPIFY_API_SECRET` do not belong to the app you installed | Copy them again from the app's Settings (step 7), `sbe up -d` |
-| Products page is empty, the worker log says "Access denied for bulkOperationRunQuery" | Bulk queries are not enabled for the app | Dev Dashboard → your app → Settings → Access requests → Enable bulk queries. On a fresh install, start again from an empty database: `sbe down -v`, then step 9 (this deletes the editor's own data, not your products), and open the app |
+| Products page is empty, the worker log says "Access denied for bulkOperationRunQuery" | Bulk queries are not enabled for the app | Dev Dashboard → your app → Settings → Access requests → Enable bulk queries. Then in the editor: **Home → Run full sync** |
 | An operation says "discrepancy" | Another app or a person changed the same value while the operation ran | Open it in the Inbox; pause apps that sync prices or stock during big operations |
 | The server is slow, `free -m` shows little memory | Too little RAM for the catalogue | Use a 2 GB server or larger; with 4 GB+, raise `innodb_buffer_pool_size` in `docker/mariadb/my.small.cnf` to about a quarter of RAM |
 

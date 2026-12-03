@@ -118,6 +118,11 @@
     "auth_state": "Access",
     "installed_at": "Installed",
     "ready": "The app is installed and ready.",
+    "sync_text": "The catalogue is copied from Shopify when the app is installed, and kept up to date after that. If the products look wrong or the first copy failed, copy the whole catalogue again.",
+    "sync_button": "Run full sync",
+    "sync_queued": "Full sync started. It runs in the background: open Products again in a minute.",
+    "sync_already": "A full sync is already queued or running.",
+    "sync_failed": "Could not start a full sync. Reload the page and try again.",
     "needs_reauth": "Access to this shop has expired and could not be renewed automatically. Reload this page; if the message stays, reinstall the app from the Shopify admin."
   },
   "products": {

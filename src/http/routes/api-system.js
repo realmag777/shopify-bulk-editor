@@ -207,24 +207,23 @@ export function apiSystemRouter({
 
   // Queues a full sync. One per shop at a time: pressing again while one is
   // queued or running changes nothing, and the answer says which it was.
-  // Development only (Q-055).
-  if (config.isDevelopment) {
-    router.post('/sync', everything, async (req, res, next) => {
-      if (!requireShop(req, res)) return;
-      try {
-        const result = await startFullSync(config, req.ctx, {reason: 'manual'});
-        log.info('Full sync requested from the interface', {
-          shopId: req.ctx.shop.id,
-          userId: req.ctx.userId,
-          queued: result.queued,
-          jobId: result.jobId,
-        });
-        res.status(result.queued ? 202 : 200).json(result);
-      } catch (error) {
-        next(error);
-      }
-    });
-  }
+  // For the owner, in production too (D-131; was development only, Q-055):
+  // the button on Home and on Diagnostics.
+  router.post('/sync', everything, async (req, res, next) => {
+    if (!requireShop(req, res)) return;
+    try {
+      const result = await startFullSync(config, req.ctx, {reason: 'manual'});
+      log.info('Full sync requested from the interface', {
+        shopId: req.ctx.shop.id,
+        userId: req.ctx.userId,
+        queued: result.queued,
+        jobId: result.jobId,
+      });
+      res.status(result.queued ? 202 : 200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  });
 
   // Stage 6, step 1 (D-114): the live check of the online exchange, development
   // only, from two buttons on Diagnostics. The first exchanges the ID token of

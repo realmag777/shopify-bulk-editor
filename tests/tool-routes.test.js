@@ -139,12 +139,13 @@ test('the routes of a mass operation: its preview and draft catalog.bulk.edit, a
   ]);
 });
 
-test('the routes of the system: the status needs none, the sync status and the check of the plan are catalog.view; the development-only actions of Diagnostics ask for everything', () => {
+test('the routes of the system: the status needs none, the sync status and the check of the plan are catalog.view; a full sync (D-131, in production too) and the development-only probes ask for everything', () => {
   const system = (cfg) => guardsOf(apiSystemRouter({config: cfg, auth: {}, log}));
   assert.deepEqual(system(testConfig({NODE_ENV: 'production'})), [
     ['get', '/status', null],
     ['post', '/plan/check', {toolId: CORE_TOOLS.VIEW, level: 'read'}],
     ['get', '/sync', {toolId: CORE_TOOLS.VIEW, level: 'read'}],
+    ['post', '/sync', {toolId: ALL_TOOLS, level: 'read+write'}],
   ]);
   assert.deepEqual(system(testConfig({NODE_ENV: 'development'})), [
     ['get', '/status', null],

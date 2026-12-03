@@ -1109,6 +1109,10 @@ Below are the closed questions Q-001…Q-012 and the accompanying remarks. The w
   3. Remove from rollback the conflicts, "Use", "Changed later in Mintwort" and everything tied to them, together with the tests. Rollback is still free.
   4. Tests: A(10) → B(5) → roll back B → roll back A = all 10 at the original; A → B → roll back A = all 10 at the "was" from A, B's changes overwritten; an edit in the admin after A → rolling back A overwrites it.
   5. Do it right after the current step (stage 8 step 4), before the big check of stage 7, through the Revizor. Rewrite M5-1 and Q-072 (decided), correct DECISIONS and foundations.
+- **D-131** (2026-12-03, 16:05 Europe/Madrid). **The store owner gets everything.**
+  - In the open edition the store owner has every tool there is.
+  - Owner-only actions that were development-only become available in production. The first is the full sync: `POST /api/system/sync` (still the `everything` guard), with a "Run full sync" button on Home shown to whoever may use every tool. Q-055 is lifted.
+  - Routes of extensions stay development-only (HOOKS_AND_EXTENSIONS §5): they have no tool check yet.
 - **D-129** (2026-12-02, 13:11 and answers to questions 13:2x Europe/Madrid; `docs/journal/2026-12-02.md`, section "13:11"). **An open project instead of a commercial one.**
   1. The project is published on GitHub as open — Rostislav no longer sees commercial interest.
   2. **Plans and points are turned off by one switch**, off by default. The code of plans, points, App Pricing and the Partner API is not deleted and not commented out in blocks. At the call sites — a bypass and the comment "BILLING — off in the open version". The tests of the plan modules stay. Everything is allowed to everyone, without limits.

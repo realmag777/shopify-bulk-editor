@@ -263,17 +263,19 @@ test('an already queued sync answers 200, not 202', async () => {
   }
 });
 
-test('outside development there is no button to press: POST /sync is not mounted, the status still answers (Q-055)', async () => {
+test('outside development the owner can start a full sync too (D-131; it was development only, Q-055), and the status still answers', async () => {
   for (const env of ['production', 'test']) {
+    const queued = [];
     const {server, base} = await serve(memoryCtx(), {
       syncStatus: async () => ({fullSync: {status: 'done'}}),
-      startFullSync: async () => assert.fail(`a full sync must not be queued in ${env}`),
+      startFullSync: async (config, ctx, options) => { queued.push(options.reason); return {queued: true, jobId: 'full_sync-1'}; },
       withConfig: testConfig({NODE_ENV: env}),
     });
 
     try {
       const posted = await fetch(`${base}/sync`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'});
-      assert.equal(posted.status, 404, env);
+      assert.equal(posted.status, 202, env);
+      assert.deepEqual(queued, ['manual'], env);
       const got = await fetch(`${base}/sync`);
       assert.equal(got.status, 200, env);
       assert.deepEqual(await got.json(), {fullSync: {status: 'done'}});
