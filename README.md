@@ -30,7 +30,7 @@ It runs on your own server: one cheap VPS is enough. There is no subscription, n
 - **One-click rollback.** Every value an operation wrote goes back to what it was before, even if it was changed again afterwards.
 - **Inbox and catalogue checks.** Discrepancies, failed operations and catalogue problems, such as products without a description or image, are collected in one place.
 - **Staff access rights.** Per person and per tool: who may view, edit cells, bulk edit, roll back, manage access. Shopify's own staff permissions always apply on top.
-- **Diagnostics.** Catalogue sync state, hourly reconciliation with Shopify, a "Run full sync" button.
+- **Stays in sync.** The first full sync starts by itself when the app is installed; after that, webhooks and an hourly reconciliation keep the catalogue mirror up to date.
 
 | | |
 |---|---|
@@ -43,19 +43,24 @@ It runs on your own server: one cheap VPS is enough. There is no subscription, n
 | ![Operations](docs/images/08-operations.jpg) | ![Inbox](docs/images/09-inbox.jpg) |
 | All operations, with rollback | Inbox |
 
-## Install it on your own server
+## Install it
 
-| Who you are | Read |
+**The quickest way:** install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Claude Code](https://claude.com/claude-code), then tell Claude Code:
+
+> Clone https://github.com/realmag777/shopify-bulk-editor and deploy it on my computer, following docs/RUN-ON-YOUR-COMPUTER.md.
+
+| Where it runs | Read |
 |---|---|
-| A person with a VPS and a Shopify store | [docs/INSTALL.md](docs/INSTALL.md) — step by step, about an hour |
-| An AI coding agent (Claude Code, Codex, …) asked to deploy it | [docs/INSTALL-FOR-AI-AGENTS.md](docs/INSTALL-FOR-AI-AGENTS.md) |
+| **Your own computer** — free, no server, data stays on your machine | [docs/RUN-ON-YOUR-COMPUTER.md](docs/RUN-ON-YOUR-COMPUTER.md) |
+| A rented server (VPS) — runs around the clock, from about $5 a month | [docs/INSTALL.md](docs/INSTALL.md) — step by step, about an hour |
+| You are an AI coding agent asked to deploy it | [docs/INSTALL-FOR-AI-AGENTS.md](docs/INSTALL-FOR-AI-AGENTS.md) |
 
 **What you need:**
-- a VPS with **2 GB RAM, 1–2 vCPU, 20 GB SSD**, Ubuntu 24.04 (any provider's cheapest plan of that size);
-- a domain or subdomain pointed at it;
-- a Shopify store you own.
+- **On your computer:** Docker Desktop, and the computer switched on while you use the editor.
+- **On a server:** a VPS with **2 GB RAM, 1–2 vCPU, 20 GB SSD**, Ubuntu 24.04 or Debian, and a domain or subdomain pointed at it. The free `<ip>.sslip.io` names work too.
+- Either way, a Shopify store you own.
 
-The server runs everything in Docker: MariaDB, Redis, the web process, the worker and Caddy for HTTPS.
+Everything runs in Docker: MariaDB, Redis, the web process and the worker. On a server Caddy adds HTTPS; on your computer a free Cloudflare tunnel gives Shopify a way in.
 
 Measured memory while working:
 

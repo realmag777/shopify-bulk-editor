@@ -1,6 +1,10 @@
 # Deploying Shopify Bulk Editor: instructions for AI agents
 
-You are an AI coding agent (Claude Code, Codex, or similar). A person asked you to deploy this app for them on their own server. This file is your runbook. The human-oriented version, with the reasoning behind each step, is [INSTALL.md](INSTALL.md); read it too if anything here is unclear.
+You are an AI coding agent (Claude Code, Codex, or similar). A person asked you to deploy this app for them. This file is your runbook.
+
+**Which path?**
+- "On my computer", or no server mentioned: follow [RUN-ON-YOUR-COMPUTER.md](RUN-ON-YOUR-COMPUTER.md). It is Docker Desktop plus a free Cloudflare quick tunnel (`docker-compose.local.yml`), and it was verified end to end on Windows. Run every command yourself. Rule 0 below still applies: the person creates the app in the Dev Dashboard, enables bulk queries, pastes the client secret and presses Install.
+- A rented server over SSH: the rest of this file. The human-oriented version, with the reasoning behind each step, is [INSTALL.md](INSTALL.md); read it too if anything here is unclear.
 
 **This file may be outdated when you read it.** It was written in December 2026 against Shopify Admin API 2026-07, Shopify CLI 3.x and Docker Compose 2.24+. Shopify moves dashboards and renames CLI commands often.
 - Where a step does not match what you see, use your judgement.
@@ -88,7 +92,8 @@ Tell the person, adapting to what they see:
    - embedded: yes.
 
    Release it.
-4. In the app's **Settings → Credentials** they will find the **Client ID**, which you may see, and the **Client secret**, which they enter themselves in step 5.
+4. **Settings → Access requests → Enable bulk queries.** This is required: without it the first full sync fails with "Access denied for bulkOperationRunQuery". Shopify turns it off after 31 days without a bulk query.
+5. In the app's **Settings → Credentials** they will find the **Client ID**, which you may see, and the **Client secret**, which they enter themselves in step 5.
 
 ## 5. Write `.env`
 
@@ -180,7 +185,10 @@ docker run --rm -it -v /opt/shopify-bulk-editor:/app -w /app node:22 npx -y @sho
 The person:
 1. Dev Dashboard → the app → **Install app** (the Installs card) → chooses their store → Install → approves "view and edit products".
 2. Opens the app from Shopify admin → Apps. **Home** must say "The app is installed and ready."
-3. **Diagnostics → Run full sync.** The first sync copies the catalogue into the mirror; you can watch it with `$SBE logs -f worker`.
+3. The first full sync starts by itself at installation and copies the catalogue into the mirror. Watch it with `$SBE logs -f worker`: "Full sync finished". If it says "Access denied for bulkOperationRunQuery", bulk queries are off (step 4, item 4).
+   - The sync is queued only when a shop becomes active, and production has no full-sync button.
+   - On a fresh install with no data worth keeping, enable bulk queries, then `$SBE down -v && $SBE up -d`, re-run the migration and open the app again. **`-v` deletes the editor's databases.**
+   - Otherwise tell the person; do not wipe data.
 4. **Products** lists the catalogue.
 
 Your checks on the server:

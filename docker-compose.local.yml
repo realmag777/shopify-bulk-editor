@@ -1,0 +1,35 @@
+# Run the editor on your own computer (Windows, macOS or Linux with Docker):
+# no server to rent, the data never leaves the machine.
+#
+# Used on top of docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml --profile full up -d --build
+#
+# Shopify opens the app over HTTPS from the internet, so the computer needs a
+# public address. A Cloudflare quick tunnel gives one for free, with no account:
+# the `tunnel` service below connects to Cloudflare and prints an address like
+# https://<words>.trycloudflare.com - that address becomes APP_URL and the
+# app's URL in Shopify (docs/RUN-ON-YOUR-COMPUTER.md).
+#
+# A quick tunnel gets a NEW address every time it starts (a restart of the
+# computer or of Docker). Then APP_URL and the app's URL change too. For an
+# address that never changes, use a named Cloudflare tunnel with your own
+# domain (the same guide, "A fixed address").
+#
+# `!reset` needs Docker Compose 2.24 or newer.
+
+services:
+  mariadb:
+    # The small-server profile: Docker Desktop's memory is shared with the
+    # rest of the computer.
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./docker/mariadb/my.small.cnf:/etc/mysql/conf.d/sbe.cnf:ro
+      - ./docker/mariadb/init:/docker-entrypoint-initdb.d:ro
+
+  tunnel:
+    profiles: ["full"]
+    image: cloudflare/cloudflared:2026.11.2
+    container_name: sbe-tunnel
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--url", "http://web:8150"]

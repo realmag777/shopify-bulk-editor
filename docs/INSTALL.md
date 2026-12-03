@@ -1,5 +1,7 @@
 # Installing Shopify Bulk Editor on your own server
 
+> **No server needed?** The editor also runs on your own computer with Docker Desktop, for free: [RUN-ON-YOUR-COMPUTER.md](RUN-ON-YOUR-COMPUTER.md). This guide is for a rented server that runs around the clock.
+
 This guide takes you from "I have a Shopify store" to "the editor opens inside my Shopify admin", on a server you rent yourself. Plan about an hour. No programming is needed. You will copy commands into a terminal, and every command is given in full.
 
 If you would rather have an AI agent do it (Claude Code, Codex and the like), give it SSH access to the server and point it at [INSTALL-FOR-AI-AGENTS.md](INSTALL-FOR-AI-AGENTS.md). You will still have to do three things yourself:
@@ -176,7 +178,10 @@ Your copy of the editor needs an "app" in Shopify. The app is its identity: a na
    - **Embed app in Shopify admin**, if the form asks: yes.
 
    Release it. Step 10 will replace this version with the full configuration anyway.
-4. Open the app's **Settings**. The **Credentials** card shows the **Client ID** and the **Client secret**. You need both in the next step.
+4. In the app's **Settings → Access requests**, press **Enable bulk queries**.
+   - Without it, the editor cannot read your catalogue: the first sync fails with "Access denied for bulkOperationRunQuery".
+   - Shopify turns it off again after 31 days without a bulk query; switch it on again there if a full sync ever fails that way.
+5. Still in **Settings**, the **Credentials** card shows the **Client ID** and the **Client secret**. You need both in the next step.
 
    Treat the secret like a password: never post it anywhere, and do not paste it into a chat.
 
@@ -321,7 +326,7 @@ The editor opens inside your Shopify admin, and from now on it is in the admin's
 **First steps in the editor:**
 
 1. **Home** must say "The app is installed and ready."
-2. Open **Diagnostics** and press **Run full sync**. The first sync copies your catalogue into the editor's mirror. On a store of a few hundred products it takes seconds, on tens of thousands a few minutes.
+2. The first sync starts by itself at installation and copies your catalogue into the editor's mirror. On a store of a few hundred products it takes seconds, on tens of thousands a few minutes. Watch it with `sbe logs -f worker`: it ends with "Full sync finished".
 3. Open **Products**: your catalogue is there.
 4. Try it on one product first: edit a title in its cell, check it in Shopify's own product page, and change it back.
 5. **Access** decides what your staff may do in the editor. The store owner may do everything. Anybody else has no access until you give it to them there.
@@ -376,7 +381,7 @@ sbe down                      # stops everything; data stays in Docker volumes
 | Cloudflare: "too many redirects" or a certificate error | The record is proxied (orange cloud) | Set it to DNS only (grey cloud) |
 | In Shopify the app page is blank or says it refused to connect | `application_url` in `shopify.app.toml` and `APP_URL` in `.env` differ, or step 10 was not done | Make them the same `https://` address; repeat step 10 |
 | "The app is not installed" / an error about the token on first open | `SHOPIFY_API_KEY` / `SHOPIFY_API_SECRET` do not belong to the app you installed | Copy them again from the app's Settings (step 7), `sbe up -d` |
-| Products page is empty | The first full sync has not run yet | Diagnostics → Run full sync; watch `sbe logs -f worker` |
+| Products page is empty, the worker log says "Access denied for bulkOperationRunQuery" | Bulk queries are not enabled for the app | Dev Dashboard → your app → Settings → Access requests → Enable bulk queries. On a fresh install, start again from an empty database: `sbe down -v`, then step 9 (this deletes the editor's own data, not your products), and open the app |
 | An operation says "discrepancy" | Another app or a person changed the same value while the operation ran | Open it in the Inbox; pause apps that sync prices or stock during big operations |
 | The server is slow, `free -m` shows little memory | Too little RAM for the catalogue | Use a 2 GB server or larger; with 4 GB+, raise `innodb_buffer_pool_size` in `docker/mariadb/my.small.cnf` to about a quarter of RAM |
 
