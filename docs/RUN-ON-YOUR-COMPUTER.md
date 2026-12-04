@@ -18,6 +18,8 @@ You do not need to understand how any of this works.
 
    The whole process is shown in the video: <https://www.youtube.com/watch?v=foZuUrhAHEg>.
 
+   For those who like to read, here is the link to the guide: <https://infohell.com/guides/free-shopify-bulk-editor-mintwort-guide>.
+
 Claude Code runs every command. You do four things yourself, because they are your accounts and your keys:
 - sign in to Shopify and create the app in the Dev Dashboard. Claude Code tells you exactly what to type;
 - switch on **bulk queries** for the app;

@@ -8,6 +8,8 @@ It runs on your own computer, or on one cheap VPS if you want it online around t
 
 Video walkthrough: [Mintwort: Free Shopify Bulk Editor — Claude Code Sets It Up for You](https://www.youtube.com/watch?v=foZuUrhAHEg).
 
+For those who like to read, here is the link to the guide: [Free Shopify Bulk Editor on Your Own Computer — Step-by-Step Guide](https://infohell.com/guides/free-shopify-bulk-editor-mintwort-guide).
+
 ![Home](docs/images/01-home.png)
 
 ---
